@@ -23,9 +23,9 @@
                     <td>{{ \Illuminate\Support\Str::limit($m->subject, 60) }}</td>
                     <td><x-status-badge :status="$m->status" /></td>
                     <td class="text-end text-nowrap">
-                        <a href="{{ route('admin.messages.show', $m) }}" class="btn btn-sm btn-outline-green" aria-label="Buka pesan {{ $m->subject }}"><i class="bi bi-eye"></i></a>
+                        <a href="{{ route('admin.messages.show', $m) }}" class="btn btn-sm btn-outline-green" aria-label="Buka pesan {{ $m->subject }}">Lihat</a>
                         @can('manage-users')
-                        <form method="POST" action="{{ route('admin.messages.destroy', $m) }}" class="d-inline" data-confirm="Hapus pesan dari {{ $m->name }}?">@csrf @method('DELETE')<button class="btn btn-sm btn-outline-danger" aria-label="Hapus pesan"><i class="bi bi-trash"></i></button></form>
+                        <form method="POST" action="{{ route('admin.messages.destroy', $m) }}" class="d-inline" data-confirm="Hapus pesan dari {{ $m->name }}?">@csrf @method('DELETE')<button class="btn btn-sm btn-outline-danger" aria-label="Hapus pesan">Hapus</button></form>
                         @endcan
                     </td>
                 </tr>

@@ -35,7 +35,7 @@
             <input class="form-check-input" type="checkbox" id="remember" name="remember" value="1">
             <label class="form-check-label" for="remember">Ingat saya</label>
         </div>
-        <button class="btn btn-green w-100 py-2">Masuk <i class="bi bi-box-arrow-in-right ms-1"></i></button>
+        <button class="btn btn-green w-100 py-2">Masuk</button>
     </form>
     <div class="text-center mt-3"><a href="{{ route('home') }}" class="small text-decoration-none">← Kembali ke website</a></div>
 </div>

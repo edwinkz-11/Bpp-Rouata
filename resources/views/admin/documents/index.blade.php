@@ -10,7 +10,7 @@
             <select name="category" class="form-select w-auto" aria-label="Kategori"><option value="">Semua kategori</option>@foreach (\App\Models\Document::CATEGORIES as $c)<option @selected(request('category') === $c)>{{ $c }}</option>@endforeach</select>
             <button class="btn btn-outline-green">Filter</button>
         </form>
-        <a href="{{ route('admin.documents.create') }}" class="btn btn-green"><i class="bi bi-plus-lg"></i> Tambah Dokumen</a>
+        <a href="{{ route('admin.documents.create') }}" class="btn btn-green">Tambah Dokumen</a>
     </div>
     <div class="table-responsive">
         <table class="table align-middle">
@@ -25,8 +25,8 @@
                     <td>{{ number_format($d->downloads, 0, ',', '.') }}</td>
                     <td>@if ($d->is_published)<span class="badge text-bg-success">Tampil</span>@else<span class="badge text-bg-secondary">Disembunyikan</span>@endif</td>
                     <td class="text-end text-nowrap">
-                        <a href="{{ route('admin.documents.edit', $d) }}" class="btn btn-sm btn-outline-green" aria-label="Ubah {{ $d->title }}"><i class="bi bi-pencil"></i></a>
-                        <form method="POST" action="{{ route('admin.documents.destroy', $d) }}" class="d-inline" data-confirm="Hapus dokumen {{ $d->title }}? File juga ikut terhapus.">@csrf @method('DELETE')<button class="btn btn-sm btn-outline-danger" aria-label="Hapus {{ $d->title }}"><i class="bi bi-trash"></i></button></form>
+                        <a href="{{ route('admin.documents.edit', $d) }}" class="btn btn-sm btn-outline-green" aria-label="Ubah {{ $d->title }}">Ubah</a>
+                        <form method="POST" action="{{ route('admin.documents.destroy', $d) }}" class="d-inline" data-confirm="Hapus dokumen {{ $d->title }}? File juga ikut terhapus.">@csrf @method('DELETE')<button class="btn btn-sm btn-outline-danger" aria-label="Hapus {{ $d->title }}">Hapus</button></form>
                     </td>
                 </tr>
             @empty

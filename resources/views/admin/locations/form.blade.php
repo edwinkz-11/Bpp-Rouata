@@ -12,11 +12,11 @@
     <div class="row g-3">
         <div class="col-lg-7">
             <div class="card-box h-100">
-                <h2 class="h6 fw-bold mb-1"><i class="bi bi-cursor text-green"></i> Tentukan titik di peta</h2>
+                <h2 class="h6 fw-bold mb-1">Tentukan titik di peta</h2>
                 <p class="small text-muted">Klik peta untuk menaruh penanda, geser penanda untuk menyesuaikan, atau isi latitude/longitude secara manual. Di lapangan, tombol GPS memakai posisi perangkat Anda.</p>
                 <div id="map" class="map-box" style="height: 440px" data-mode="location" data-config='@json($mapConfig)'></div>
                 <div class="d-flex gap-2 mt-2 flex-wrap">
-                    <button type="button" class="btn btn-outline-green btn-sm" id="btn-gps"><i class="bi bi-crosshair"></i> Gunakan lokasi GPS saya</button>
+                    <button type="button" class="btn btn-outline-green btn-sm" id="btn-gps">Gunakan lokasi GPS saya</button>
                     <span class="small text-muted align-self-center" id="gps-info"></span>
                 </div>
             </div>
@@ -36,7 +36,7 @@
                     <x-field name="image" type="file" label="Foto lokasi" />
                     @if ($location->image)<div class="col-12"><img src="{{ $location->image_url }}" class="thumb-lg" alt=""></div>@endif
                 </div>
-                <div class="mt-4 d-flex gap-2"><button class="btn btn-green"><i class="bi bi-save me-1"></i> Simpan</button><a href="{{ route('admin.locations.index') }}" class="btn btn-light">Batal</a></div>
+                <div class="mt-4 d-flex gap-2"><button class="btn btn-green">Simpan</button><a href="{{ route('admin.locations.index') }}" class="btn btn-light">Batal</a></div>
             </div>
         </div>
     </div>

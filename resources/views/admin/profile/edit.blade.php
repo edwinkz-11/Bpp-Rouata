@@ -33,6 +33,6 @@
         <x-field name="cover_image" type="file" :label="$isBpp ? 'Foto Utama BPP' : 'Foto Utama Kecamatan'" col="6" help="Tampil di halaman publik. Kosongkan jika tidak diganti." />
         @if ($profile->cover_image)<div class="col-md-6"><div class="small text-muted mb-1">Foto saat ini</div><img src="{{ $profile->cover_url }}" class="thumb-lg" alt="Foto utama"></div>@endif
     </div>
-    <div class="mt-4"><button class="btn btn-green"><i class="bi bi-save me-1"></i> Simpan</button></div>
+    <div class="mt-4"><button class="btn btn-green">Simpan</button></div>
 </form>
 @endsection

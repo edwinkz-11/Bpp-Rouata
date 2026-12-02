@@ -8,7 +8,7 @@
 @endphp
 <section class="section">
     <div class="container">
-        <h2 class="section-title"><i class="bi bi-google text-green me-2"></i>Google Maps</h2>
+        <h2 class="section-title">Google Maps</h2>
         <div class="chip-row mb-3" id="gmap-tabs">
             @foreach ($tabs as $i => [$label, $src])
                 <button type="button" class="btn btn-sm {{ $i === 0 ? 'btn-green' : 'btn-outline-green' }}" data-src="{{ $src }}">{{ $label }}</button>
@@ -19,7 +19,7 @@
                     referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
         </div>
         <div class="d-flex flex-wrap gap-2 mt-3 align-items-center">
-            <a class="btn btn-green" href="{{ $open }}" target="_blank" rel="noopener"><i class="bi bi-box-arrow-up-right me-1"></i>Buka di Google Maps</a>
+            <a class="btn btn-green" href="{{ $open }}" target="_blank" rel="noopener">Buka di Google Maps</a>
             <span class="small text-muted">Rute di Google Maps dihitung otomatis dan bisa berbeda dari skema di bawah; kondisi jalan Routa sering tidak terekam.</span>
         </div>
     </div>

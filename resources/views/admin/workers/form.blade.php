@@ -14,6 +14,6 @@
         <x-field name="photo" type="file" label="Foto" col="6" />
         @if ($worker->photo)<div class="col-md-6"><img src="{{ $worker->photo_url }}" class="thumb-lg" alt=""></div>@endif
     </div>
-    <div class="mt-4 d-flex gap-2"><button class="btn btn-green"><i class="bi bi-save me-1"></i> Simpan</button><a href="{{ route('admin.workers.index') }}" class="btn btn-light">Batal</a></div>
+    <div class="mt-4 d-flex gap-2"><button class="btn btn-green">Simpan</button><a href="{{ route('admin.workers.index') }}" class="btn btn-light">Batal</a></div>
 </form>
 @endsection

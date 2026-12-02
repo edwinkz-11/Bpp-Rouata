@@ -48,29 +48,29 @@
         <nav class="side-nav">
             @foreach ($menu as $item)
                 @php [$label, $icon, $url, $isActive] = $item; $badge = $item[4] ?? 0; @endphp
-                <a href="{{ $url }}" class="{{ $isActive ? 'active' : '' }}"><i class="bi {{ $icon }}"></i>{{ $label }}@if (! empty($badge)) <span class="badge text-bg-warning ms-auto">{{ $badge }}</span>@endif</a>
+                <a href="{{ $url }}" class="{{ $isActive ? 'active' : '' }}">{{ $label }}@if (! empty($badge)) <span class="badge text-bg-warning ms-auto">{{ $badge }}</span>@endif</a>
             @endforeach
         </nav>
-        <a href="{{ route('home') }}" target="_blank" class="side-site"><i class="bi bi-box-arrow-up-right"></i> Lihat website</a>
+        <a href="{{ route('home') }}" target="_blank" class="side-site">Lihat website</a>
     </aside>
     <div class="side-backdrop" id="sideBackdrop"></div>
 
     <div class="admin-main">
         <header class="admin-top">
-            <button class="btn btn-light d-lg-none" id="sideToggle" aria-label="Menu"><i class="bi bi-list fs-5"></i></button>
+            <button class="btn btn-light d-lg-none" id="sideToggle" aria-label="Menu">Menu</button>
             <h1 class="admin-title">@yield('title', 'Dashboard')</h1>
             <div class="ms-auto dropdown">
                 <button class="btn btn-light dropdown-toggle d-flex align-items-center gap-2" data-bs-toggle="dropdown">
-                    <i class="bi bi-person-circle fs-5"></i>
+
                     <span class="d-none d-sm-inline">{{ auth()->user()->name }}</span>
                     <x-status-badge :status="auth()->user()->role" />
                 </button>
                 <ul class="dropdown-menu dropdown-menu-end">
-                    <li><a class="dropdown-item" href="{{ route('admin.account.edit') }}"><i class="bi bi-person-gear me-2"></i>Akun Saya</a></li>
+                    <li><a class="dropdown-item" href="{{ route('admin.account.edit') }}">Akun Saya</a></li>
                     <li><hr class="dropdown-divider"></li>
                     <li>
                         <form method="POST" action="{{ route('admin.logout') }}">@csrf
-                            <button class="dropdown-item"><i class="bi bi-box-arrow-right me-2"></i>Keluar</button>
+                            <button class="dropdown-item">Keluar</button>
                         </form>
                     </li>
                 </ul>
@@ -79,10 +79,10 @@
 
         <main class="admin-content">
             @if (session('success'))
-                <div class="alert alert-success alert-dismissible fade show"><i class="bi bi-check-circle-fill me-1"></i> {{ session('success') }}<button type="button" class="btn-close" data-bs-dismiss="alert"></button></div>
+                <div class="alert alert-success alert-dismissible fade show">{{ session('success') }}<button type="button" class="btn-close" data-bs-dismiss="alert"></button></div>
             @endif
             @if (session('error'))
-                <div class="alert alert-danger alert-dismissible fade show"><i class="bi bi-exclamation-triangle-fill me-1"></i> {{ session('error') }}<button type="button" class="btn-close" data-bs-dismiss="alert"></button></div>
+                <div class="alert alert-danger alert-dismissible fade show">{{ session('error') }}<button type="button" class="btn-close" data-bs-dismiss="alert"></button></div>
             @endif
             @if ($errors->any() && ! $errors->has('email'))
                 <div class="alert alert-danger"><strong>Data belum bisa disimpan.</strong> Periksa isian yang bertanda merah di bawah.</div>

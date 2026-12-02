@@ -28,7 +28,7 @@
                                 <span class="badge badge-soft align-self-start mb-2">{{ $c->category }}</span>
                                 <h2 class="h5 fw-bold">{{ $c->name }}</h2>
                                 <p class="small text-muted">{{ $c->description ? \Illuminate\Support\Str::limit($c->description, 130) : 'Deskripsi belum diisi.' }}</p>
-                                <div class="small text-muted mb-3"><i class="bi bi-geo-alt-fill text-green"></i> {{ $c->location_text ?: 'Lokasi pengembangan belum diisi' }}</div>
+                                <div class="small text-muted mb-3">{{ $c->location_text ?: 'Lokasi pengembangan belum diisi' }}</div>
                                 <button type="button" class="btn btn-outline-green btn-sm mt-auto" data-bs-toggle="modal" data-bs-target="#commodityModal"
                                         data-name="{{ $c->name }}" data-category="{{ $c->category }}" data-image="{{ $c->image_url }}"
                                         data-description="{{ $c->description }}" data-location="{{ $c->location_text }}" data-extra="{{ $c->extra_info }}">
@@ -51,7 +51,7 @@
                 <img id="cm-image" class="img-fluid rounded-3 mb-3 w-100 cover-img" alt="">
                 <span class="badge badge-soft mb-2" id="cm-category"></span>
                 <p id="cm-description" class="text-muted"></p>
-                <p class="mb-1"><i class="bi bi-geo-alt-fill text-green"></i> <strong>Lokasi pengembangan:</strong> <span id="cm-location"></span></p>
+                <p class="mb-1"><strong>Lokasi pengembangan:</strong> <span id="cm-location"></span></p>
                 <div id="cm-extra-wrap" class="mt-3"><strong>Informasi tambahan</strong><p id="cm-extra" class="text-muted mb-0"></p></div>
             </div>
         </div>

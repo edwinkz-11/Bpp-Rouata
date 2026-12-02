@@ -14,6 +14,6 @@
         <x-field name="image" type="file" label="Foto Desa" col="6" />
         @if ($village->image)<div class="col-md-6"><img src="{{ $village->image_url }}" class="thumb-lg" alt=""></div>@endif
     </div>
-    <div class="mt-4 d-flex gap-2"><button class="btn btn-green"><i class="bi bi-save me-1"></i> Simpan</button><a href="{{ route('admin.villages.index') }}" class="btn btn-light">Batal</a></div>
+    <div class="mt-4 d-flex gap-2"><button class="btn btn-green">Simpan</button><a href="{{ route('admin.villages.index') }}" class="btn btn-light">Batal</a></div>
 </form>
 @endsection

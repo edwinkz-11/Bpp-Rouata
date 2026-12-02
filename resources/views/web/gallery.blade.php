@@ -15,7 +15,7 @@
                     <div class="col-6 col-md-4 col-lg-2">
                         <a href="{{ $photo->url }}" class="gallery-item" data-lightbox="gallery" data-caption="{{ $photo->caption ?: $photo->activity?->title }}">
                             <img src="{{ $photo->url }}" alt="{{ $photo->caption ?: 'Dokumentasi kegiatan' }}" loading="lazy">
-                            <span class="zoom"><i class="bi bi-zoom-in"></i></span>
+                            <span class="zoom"></span>
                         </a>
                     </div>
                 @endforeach

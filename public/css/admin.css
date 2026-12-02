@@ -1,9 +1,9 @@
 :root { --g: #15803D; --g-dark: #14532D; --g-light: #DCFCE7; --cream: #F8FAF0; --side-w: 260px; }
-body { font-family: 'Poppins', system-ui, sans-serif; background: #f3f6ee; color: #1f2937; font-size: .92rem; }
+body { font-family: 'Poppins', system-ui, sans-serif; background: #F8FAF0; color: #1f2937; font-size: .92rem; }
 a { color: var(--g); }
 .text-green { color: var(--g) !important; }
-.btn-green { background: var(--g); border-color: var(--g); color: #fff; font-weight: 500; }
-.btn-green:hover { background: var(--g-dark); border-color: var(--g-dark); color: #fff; }
+.btn-green { background: #15803D; border-color: #15803D; color: #fff; font-weight: 500; }
+.btn-green:hover { background: #14532D; border-color: #14532D; color: #fff; }
 .btn-outline-green { color: var(--g); border-color: var(--g); background: transparent; }
 .btn-outline-green:hover { background: var(--g); color: #fff; }
 .form-control:focus, .form-select:focus { border-color: var(--g); box-shadow: 0 0 0 .2rem rgba(21, 128, 61, .15); }
@@ -15,21 +15,21 @@ a { color: var(--g); }
 .side-brand img { background: #fff; border-radius: 10px; padding: 3px; object-fit: contain; }
 .side-brand strong { display: block; line-height: 1.1; } .side-brand small { opacity: .7; font-size: .72rem; }
 .side-nav { padding: .8rem .7rem; flex: 1; }
-.side-nav a { display: flex; align-items: center; gap: .7rem; padding: .6rem .85rem; border-radius: 10px; color: #d1fae5; text-decoration: none; margin-bottom: 2px; font-weight: 500; }
+.side-nav a { display: flex; align-items: center; gap: .7rem; padding: .6rem .85rem; border-radius: 4px; color: #d1fae5; text-decoration: none; margin-bottom: 2px; font-weight: 500; }
 .side-nav a:hover { background: rgba(255,255,255,.1); color: #fff; }
-.side-nav a.active { background: var(--g); color: #fff; }
-.side-site { padding: .9rem 1.2rem; color: #bbf7d0; text-decoration: none; border-top: 1px solid rgba(255,255,255,.12); font-size: .85rem; }
+.side-nav a.active { background: #15803D; color: #fff; }
+.side-site { padding: .9rem 1.2rem; color: #BBF7D0; text-decoration: none; border-top: 1px solid rgba(255,255,255,.12); font-size: .85rem; }
 .admin-main { margin-left: var(--side-w); min-height: 100vh; }
 .admin-top { position: sticky; top: 0; z-index: 1020; display: flex; align-items: center; gap: .8rem; padding: .7rem 1.5rem; background: #fff; box-shadow: 0 1px 8px rgba(0,0,0,.06); }
 .admin-title { font-size: 1.15rem; font-weight: 600; margin: 0; }
 .admin-content { padding: 1.5rem; }
 .side-backdrop { display: none; }
 
-.card-box { background: #fff; border-radius: 14px; padding: 1.3rem; box-shadow: 0 2px 12px rgba(20, 83, 45, .06); border: 1px solid #e5ebd7; }
+.card-box { background: #fff; border-radius: 6px; padding: 1.3rem; box-shadow: 0 2px 12px rgba(20, 83, 45, .06); border: 1px solid #e5ebd7; }
 .toolbar { display: flex; justify-content: space-between; align-items: center; gap: .75rem; flex-wrap: wrap; margin-bottom: 1rem; }
 .table thead th { font-size: .78rem; text-transform: uppercase; letter-spacing: .03em; color: #64748B; background: var(--cream); white-space: nowrap; }
 
-.stat-card { display: block; background: #fff; border-radius: 14px; padding: 1rem; text-decoration: none; color: #1f2937; border: 1px solid #e5ebd7; box-shadow: 0 2px 10px rgba(20,83,45,.06); transition: transform .2s; height: 100%; }
+.stat-card { display: block; background: #fff; border-radius: 6px; padding: 1rem; text-decoration: none; color: #1f2937; border: 1px solid #e5ebd7; box-shadow: 0 2px 10px rgba(20,83,45,.06); transition: transform .2s; height: 100%; }
 .stat-card:hover { transform: translateY(-3px); color: #1f2937; }
 .stat-card i { font-size: 1.5rem; color: var(--g); background: var(--g-light); display: inline-grid; place-items: center; width: 44px; height: 44px; border-radius: 12px; }
 .stat-num { font-size: 1.7rem; font-weight: 700; line-height: 1.2; margin-top: .5rem; }
@@ -52,8 +52,8 @@ a { color: var(--g); }
 .map-box { width: 100%; border-radius: 12px; border: 1px solid #d6e3c6; z-index: 1; background: #e6efdd; }
 
 /* Login */
-.login-body { min-height: 100vh; display: grid; place-items: center; background: linear-gradient(135deg, var(--g-dark), var(--g)); padding: 1rem; }
-.login-card { width: 100%; max-width: 400px; background: #fff; border-radius: 18px; padding: 2rem; box-shadow: 0 20px 50px rgba(0,0,0,.25); }
+.login-body { min-height: 100vh; display: grid; place-items: center; background: #14532D; padding: 1rem; }
+.login-card { width: 100%; max-width: 400px; background: #fff; border-radius: 6px; border-top: 4px solid #FACC15; padding: 2rem; box-shadow: 0 20px 50px rgba(0,0,0,.25); }
 
 @media (max-width: 991.98px) {
     .admin-sidebar { transform: translateX(-100%); }
@@ -62,3 +62,24 @@ a { color: var(--g); }
     .side-backdrop.show { display: block; position: fixed; inset: 0; background: rgba(0,0,0,.45); z-index: 1035; }
     .admin-content { padding: 1rem; }
 }
+
+/* ===== Tema instansi (selaras dengan situs publik) ===== */
+body { background: #F8FAF0; }
+.admin-sidebar { background: #14532D; border-right: 1px solid rgba(255,255,255,.08); }
+.side-brand { border-bottom: 3px solid #FACC15; }
+.side-brand strong { font-family: Georgia, 'Times New Roman', serif; font-size: 1.05rem; }
+.side-nav a { border-radius: 0; border-left: 3px solid transparent; padding: .6rem .9rem; font-size: .88rem; }
+.side-nav a:hover { background: rgba(255,255,255,.08); }
+.side-nav a.active { background: rgba(255,255,255,.12); border-left-color: #FACC15; color: #fff; }
+.side-site { color: #FACC15; }
+.admin-top { background: #fff; border-bottom: 3px solid #14532D; box-shadow: none; }
+.admin-title { font-family: Georgia, 'Times New Roman', serif; color: #14532D; font-size: 1.3rem; }
+.card-box, .stat-card, .photo-card, .map-box { border-radius: 4px; }
+.stat-card { border-left: 4px solid #14532D; }
+.stat-num { font-family: Georgia, 'Times New Roman', serif; font-weight: 400; color: #14532D; font-size: 2rem; }
+.btn, .form-control, .form-select { border-radius: 4px; }
+.btn-light { background: #fff; border-color: #d6e3c6; }
+.table thead th { border-bottom: 2px solid #14532D; }
+:focus-visible { outline: 3px solid #F59E0B; outline-offset: 2px; }
+.login-body { background: #14532D; }
+.login-card h1 { font-family: Georgia, 'Times New Roman', serif; color: #14532D; }

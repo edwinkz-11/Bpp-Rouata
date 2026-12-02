@@ -31,7 +31,7 @@
                 @if ($post->cover_image)
                     <img src="{{ $post->cover_url }}" class="img-fluid rounded-4 shadow-soft w-100 cover-img mb-4" alt="Foto sampul: {{ $post->title }}">
                 @endif
-                <p class="text-muted small"><i class="bi bi-calendar3"></i> {{ ($post->published_at ?? $post->created_at)->translatedFormat('l, d F Y') }}</p>
+                <p class="text-muted small">{{ ($post->published_at ?? $post->created_at)->translatedFormat('l, d F Y') }}</p>
                 <div class="prose">{!! nl2br(e($post->body)) !!}</div>
             </div>
             <aside class="col-lg-4" aria-label="Berita lainnya">
@@ -43,7 +43,7 @@
                         <p class="text-muted small mb-0">Belum ada berita lain.</p>
                     @endforelse
                 </div>
-                <a href="{{ route('news') }}" class="btn btn-outline-green w-100 mt-3"><i class="bi bi-arrow-left me-1"></i> Semua berita</a>
+                <a href="{{ route('news') }}" class="btn btn-outline-green w-100 mt-3">Semua berita</a>
             </aside>
         </div>
     </div>

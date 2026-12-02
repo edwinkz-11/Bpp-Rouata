@@ -14,6 +14,6 @@
         <x-field name="status" type="select" label="Status" :options="['draft' => 'Draft (belum tampil)', 'published' => 'Terbit (tampil di website)']" :value="$post->status" :required="true" col="6" />
         <x-field name="published_at" type="datetime-local" label="Tanggal terbit (opsional)" :value="$post->published_at?->format('Y-m-d\TH:i')" col="6" help="Kosongkan untuk terbit sekarang. Isi tanggal di masa depan untuk menjadwalkan." />
     </div>
-    <div class="mt-4 d-flex gap-2"><button class="btn btn-green"><i class="bi bi-save me-1"></i> Simpan</button><a href="{{ route('admin.posts.index') }}" class="btn btn-light">Batal</a></div>
+    <div class="mt-4 d-flex gap-2"><button class="btn btn-green">Simpan</button><a href="{{ route('admin.posts.index') }}" class="btn btn-light">Batal</a></div>
 </form>
 @endsection

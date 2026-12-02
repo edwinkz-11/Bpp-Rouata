@@ -64,7 +64,6 @@
         if (!v) return;
         btn.addEventListener('click', function () {
             v.muted = !v.muted;
-            btn.querySelector('i').className = v.muted ? 'bi bi-volume-mute-fill' : 'bi bi-volume-up-fill';
             btn.querySelector('span').textContent = v.muted ? 'Suara mati' : 'Suara menyala';
         });
     });

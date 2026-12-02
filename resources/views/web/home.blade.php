@@ -30,68 +30,72 @@
 <section class="hero" style="background-image: url('{{ $heroUrl }}')">
     <div class="hero-overlay"></div>
     <div class="container position-relative">
-        <span class="hero-badge">Selamat Datang di</span>
-        <h1 class="hero-title">BALAI PENYULUHAN PERTANIAN KECAMATAN ROUTA</h1>
-        <p class="hero-slogan">“{{ $site['slogan'] ?? 'Membangun Pertanian Routa yang Maju, Mandiri, dan Berkelanjutan.' }}”</p>
-        <a href="#sekilas" class="btn btn-accent btn-lg">Kenali Lebih Lanjut <i class="bi bi-arrow-right ms-1"></i></a>
+        <span class="hero-badge">{{ $bpp->institution_name ?: 'Kementerian Pertanian' }}</span>
+        <h1 class="hero-title">Balai Penyuluhan Pertanian Kecamatan Routa</h1>
+        <p class="hero-sub">{{ $site['slogan'] ?? 'Membangun Pertanian Routa yang Maju, Mandiri, dan Berkelanjutan.' }}</p>
+        <a href="#ikhtisar" class="btn btn-accent btn-lg px-4">Selengkapnya</a>
     </div>
 </section>
 
-{{-- B. SEKILAS TENTANG ROUTA --}}
-<section id="sekilas" class="section">
+{{-- B. TIGA PANEL --}}
+<section class="panels" aria-label="Ringkasan">
     <div class="container">
-        <div class="row g-4 align-items-center">
+        <div class="panels-row">
+            <article class="panel">
+                <h2>Tentang BPP</h2>
+                <p>{{ $bpp->description ? \Illuminate\Support\Str::limit($bpp->description, 230) : 'Profil BPP belum diisi. Petugas dapat mengisinya di Dashboard Admin, menu Profil BPP.' }}</p>
+                <a href="{{ route('about') }}" class="panel-link">Profil lengkap</a>
+                <div class="panel-photo" style="background-image: url('{{ asset('images/routa-udara-1.jpg') }}')"></div>
+            </article>
+
+            <article class="panel">
+                <h2>Layanan Utama</h2>
+                <div class="expertise">
+                    <div class="expertise-item"><span class="expertise-no">01</span><strong>Penyuluhan Pertanian</strong><span class="t">Pendampingan teknis budidaya bagi petani di seluruh desa.</span></div>
+                    <div class="expertise-item"><span class="expertise-no">02</span><strong>Kelompok Tani</strong><span class="t">Pembinaan kelembagaan dan penguatan kelompok tani.</span></div>
+                    <div class="expertise-item"><span class="expertise-no">03</span><strong>Informasi Pertanian</strong><span class="t">Berita, dokumen, dan data potensi komoditas wilayah.</span></div>
+                    <div class="expertise-item"><span class="expertise-no">04</span><strong>Pemetaan Wilayah</strong><span class="t">Peta desa, lahan, dan jalur akses Kecamatan Routa.</span></div>
+                </div>
+            </article>
+
+            <article class="panel">
+                <h2>Kegiatan Terbaru</h2>
+                @forelse ($activities->take(2) as $activity)
+                    <a class="project-card" href="{{ route('activities.show', $activity->slug) }}">
+                        <img src="{{ $activity->cover_url }}" alt="{{ $activity->title }}" loading="lazy">
+                        <span>{{ \Illuminate\Support\Str::limit($activity->title, 60) }}</span>
+                    </a>
+                @empty
+                    <p class="empty-note">Kegiatan akan tampil di sini setelah petugas menambahkannya.</p>
+                @endforelse
+                <a href="{{ route('activities.index') }}" class="panel-link">Semua kegiatan</a>
+            </article>
+        </div>
+    </div>
+</section>
+
+{{-- C. IKHTISAR --}}
+<section id="ikhtisar" class="overview">
+    <div class="container">
+        <div class="row g-4 g-lg-5 align-items-center gx-lg-5">
             <div class="col-lg-6">
-                <div class="section-label"><i class="bi bi-flower1"></i> Sekilas Tentang Routa</div>
-                <h2 class="section-title">{{ $district->name }}</h2>
+                <h2 class="overview-title">Sekilas Tentang {{ $district->name }}</h2>
                 @if ($district->description)
-                    <p class="text-muted">{{ \Illuminate\Support\Str::limit($district->description, 520) }}</p>
+                    <p class="text-muted">{{ \Illuminate\Support\Str::limit($district->description, 420) }}</p>
                 @else
-                    <p class="placeholder-note"><i class="bi bi-pencil-square"></i> Perkenalan singkat Kecamatan Routa belum diisi. Petugas dapat mengisinya di Dashboard Admin → Profil Kecamatan.</p>
+                    <p class="placeholder-note">Perkenalan singkat Kecamatan Routa belum diisi. Petugas dapat mengisinya di Dashboard Admin, menu Profil Kecamatan.</p>
                 @endif
-                <a href="{{ route('district') }}" class="btn btn-green">Profil Kecamatan <i class="bi bi-arrow-right ms-1"></i></a>
+                <div class="stat-row">
+                    <div class="stat"><b>{{ $stats['desa'] }}</b><small>Desa terdata</small></div>
+                    <div class="stat"><b>{{ $stats['kegiatan'] }}</b><small>Kegiatan terdokumentasi</small></div>
+                    <div class="stat"><b>{{ $stats['penyuluh'] }}</b><small>Petugas penyuluh</small></div>
+                </div>
+                <a href="{{ route('district') }}" class="btn btn-green px-4">Profil Kecamatan</a>
             </div>
             <div class="col-lg-6">
-                <img src="{{ $district->cover_url }}" class="img-fluid rounded-4 shadow-soft w-100 cover-img" alt="Wilayah {{ $district->name }}">
+                <img src="{{ $district->cover_url }}" class="overview-photo" alt="Wilayah {{ $district->name }}">
             </div>
         </div>
-    </div>
-</section>
-
-{{-- Profil BPP singkat --}}
-<section class="section-band">
-    <div class="container">
-        <div class="row g-3 align-items-center">
-            <div class="col-lg-9">
-                <h2 class="h4 fw-bold mb-1"><i class="bi bi-patch-check-fill text-green me-1"></i> Tentang {{ $bpp->name }}</h2>
-                <p class="mb-0 text-muted">
-                    {{ $bpp->description ? \Illuminate\Support\Str::limit($bpp->description, 260) : 'Profil BPP belum diisi. Petugas dapat mengisinya di Dashboard Admin → Profil BPP.' }}
-                </p>
-            </div>
-            <div class="col-lg-3 text-lg-end"><a href="{{ route('about') }}" class="btn btn-outline-green">Selengkapnya</a></div>
-        </div>
-    </div>
-</section>
-
-{{-- C. KEGIATAN TERBARU --}}
-<section class="section">
-    <div class="container">
-        <div class="d-flex justify-content-between align-items-end mb-4 flex-wrap gap-2">
-            <div>
-                <div class="section-label"><i class="bi bi-megaphone-fill"></i> Kegiatan Terbaru</div>
-                <h2 class="section-title mb-0">Dokumentasi Kegiatan Pertanian</h2>
-            </div>
-            <a href="{{ route('activities.index') }}" class="btn btn-outline-green">Lihat Semua Kegiatan</a>
-        </div>
-        @if ($activities->isEmpty())
-            <x-empty icon="bi-camera" title="Belum ada kegiatan yang diterbitkan" text="Kegiatan akan tampil di sini setelah petugas menambahkannya." />
-        @else
-            <div class="row g-4">
-                @foreach ($activities as $activity)
-                    <div class="col-md-6 col-lg-4">@include('partials.activity-card', ['activity' => $activity])</div>
-                @endforeach
-            </div>
-        @endif
     </div>
 </section>
 
@@ -100,13 +104,13 @@
     <div class="container">
         <div class="d-flex justify-content-between align-items-end mb-4 flex-wrap gap-2">
             <div>
-                <div class="section-label"><i class="bi bi-flower2"></i> Potensi Pertanian</div>
+                <div class="section-label">Potensi Pertanian</div>
                 <h2 class="section-title mb-0">Komoditas Kecamatan Routa</h2>
             </div>
             <a href="{{ route('commodities.index') }}" class="btn btn-outline-green">Lihat Semua Potensi</a>
         </div>
         @if ($commodities->isEmpty())
-            <x-empty icon="bi-flower3" title="Data komoditas belum diisi" text="Komoditas ditambahkan oleh petugas melalui Dashboard Admin → Potensi Pertanian." />
+            <x-empty title="Data komoditas belum diisi" text="Komoditas ditambahkan oleh petugas melalui Dashboard Admin / Potensi Pertanian." />
         @else
             <div class="potensi-grid">
             @foreach ($commodities as $c)
@@ -114,15 +118,15 @@
                     @if ($c->image)
                         <img src="{{ $c->image_url }}" alt="{{ $c->name }}" loading="lazy">
                     @else
-                        <i class="bi bi-flower1 potensi-icon"></i>
+
                     @endif
                     <span class="potensi-chip">{{ $c->category }}</span>
-                    <div class="potensi-info"><strong>{{ $c->name }}</strong><i class="bi bi-arrow-right-circle"></i></div>
+                    <div class="potensi-info"><strong>{{ $c->name }}</strong></div>
                 </a>
             @endforeach
             </div>
             @if ($commodities->contains(fn ($c) => $c->image))
-                <p class="small text-muted mt-3 mb-0"><i class="bi bi-info-circle me-1"></i>Sebagian foto adalah foto ilustrasi (Wikimedia Commons) dan akan diganti foto lapangan Routa.</p>
+                <p class="small text-muted mt-3 mb-0">Sebagian foto adalah foto ilustrasi (Wikimedia Commons) dan akan diganti foto lapangan Routa.</p>
             @endif
         @endif
     </div>
@@ -131,7 +135,7 @@
 {{-- E. PETA WILAYAH --}}
 <section class="section">
     <div class="container">
-        <div class="section-label"><i class="bi bi-geo-alt-fill"></i> Peta Wilayah</div>
+        <div class="section-label">Peta Wilayah</div>
         <h2 class="section-title">Peta Wilayah Kecamatan Routa</h2>
         <div class="row g-0 map-preview shadow-soft">
             <div class="col-lg-8">
@@ -141,9 +145,9 @@
                 <h3 class="h5 fw-bold">Informasi Peta</h3>
                 <p class="text-muted small">Peta ini menampilkan lokasi kantor BPP, desa, kelompok tani, dan lahan pertanian yang sudah dipetakan petugas.</p>
                 @unless ($hasLocations)
-                    <p class="placeholder-note small"><i class="bi bi-info-circle"></i> Belum ada titik lokasi yang diterbitkan. Titik ditambahkan bertahap oleh petugas.</p>
+                    <p class="placeholder-note small">Belum ada titik lokasi yang diterbitkan. Titik ditambahkan bertahap oleh petugas.</p>
                 @endunless
-                <a href="{{ route('map') }}" class="btn btn-green mt-auto">Lihat Peta Lengkap <i class="bi bi-arrow-right ms-1"></i></a>
+                <a href="{{ route('map') }}" class="btn btn-green mt-auto">Lihat Peta Lengkap</a>
             </div>
         </div>
     </div>
@@ -155,7 +159,7 @@
     <div class="container">
         <div class="d-flex justify-content-between align-items-end mb-4 flex-wrap gap-2">
             <div>
-                <div class="section-label"><i class="bi bi-megaphone"></i> Dari BPP Routa</div>
+                <div class="section-label">Dari BPP Routa</div>
                 <h2 class="section-title mb-0">Berita Terbaru BPP</h2>
             </div>
             <a href="{{ route('news') }}" class="btn btn-outline-green">Semua Berita</a>
@@ -175,20 +179,20 @@
     <div class="container">
         <div class="d-flex justify-content-between align-items-end mb-4 flex-wrap gap-2">
             <div>
-                <div class="section-label"><i class="bi bi-images"></i> Galeri Dokumentasi</div>
+                <div class="section-label">Galeri Dokumentasi</div>
                 <h2 class="section-title mb-0">Momen di Lapangan</h2>
             </div>
             <a href="{{ route('gallery') }}" class="btn btn-outline-green">Lihat Galeri Lengkap</a>
         </div>
         @if ($photos->isEmpty())
-            <x-empty icon="bi-image" title="Belum ada foto dokumentasi" text="Foto kegiatan akan tampil di sini setelah diunggah petugas." />
+            <x-empty title="Belum ada foto dokumentasi" text="Foto kegiatan akan tampil di sini setelah diunggah petugas." />
         @else
             <div class="row g-3">
                 @foreach ($photos as $photo)
                     <div class="col-6 col-md-4">
                         <a href="{{ $photo->url }}" class="gallery-item" data-lightbox="home" data-caption="{{ $photo->caption ?: $photo->activity?->title }}">
                             <img src="{{ $photo->url }}" alt="{{ $photo->caption ?: 'Dokumentasi kegiatan' }}" loading="lazy">
-                            <span class="zoom"><i class="bi bi-zoom-in"></i></span>
+                            <span class="zoom"></span>
                         </a>
                     </div>
                 @endforeach

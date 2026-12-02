@@ -6,11 +6,11 @@
 <div class="card-box">
     <div class="toolbar">
         <form method="GET" class="d-flex gap-2 flex-wrap">
-            <input type="search" name="q" value="{{ request('q') }}" class="form-control w-auto" placeholder="Cari komoditas…">
-            <select name="category" class="form-select w-auto"><option value="">Semua kategori</option>@foreach (\App\Models\Commodity::CATEGORIES as $c)<option @selected(request('category') === $c)>{{ $c }}</option>@endforeach</select>
+            <input aria-label="Kolom pencarian" type="search" name="q" value="{{ request('q') }}" class="form-control w-auto" placeholder="Cari komoditas…">
+            <select aria-label="Filter kategori" name="category" class="form-select w-auto"><option value="">Semua kategori</option>@foreach (\App\Models\Commodity::CATEGORIES as $c)<option @selected(request('category') === $c)>{{ $c }}</option>@endforeach</select>
             <button class="btn btn-outline-green">Filter</button>
         </form>
-        <a href="{{ route('admin.commodities.create') }}" class="btn btn-green"><i class="bi bi-plus-lg"></i> Tambah Komoditas</a>
+        <a href="{{ route('admin.commodities.create') }}" class="btn btn-green">Tambah Komoditas</a>
     </div>
     <div class="table-responsive">
         <table class="table align-middle">
@@ -22,8 +22,8 @@
                     <td class="fw-semibold">{{ $c->name }}</td><td>{{ $c->category }}</td><td class="small">{{ $c->location_text ?: '-' }}</td>
                     <td><x-status-badge :status="$c->status" /></td>
                     <td class="text-end text-nowrap">
-                        <a href="{{ route('admin.commodities.edit', $c) }}" class="btn btn-sm btn-outline-green"><i class="bi bi-pencil"></i></a>
-                        <form method="POST" action="{{ route('admin.commodities.destroy', $c) }}" class="d-inline" data-confirm="Hapus komoditas {{ $c->name }}?">@csrf @method('DELETE')<button class="btn btn-sm btn-outline-danger"><i class="bi bi-trash"></i></button></form>
+                        <a href="{{ route('admin.commodities.edit', $c) }}" class="btn btn-sm btn-outline-green">Ubah</a>
+                        <form method="POST" action="{{ route('admin.commodities.destroy', $c) }}" class="d-inline" data-confirm="Hapus komoditas {{ $c->name }}?">@csrf @method('DELETE')<button class="btn btn-sm btn-outline-danger">Hapus</button></form>
                     </td>
                 </tr>
             @empty

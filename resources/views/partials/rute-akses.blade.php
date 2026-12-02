@@ -3,10 +3,10 @@
 @endphp
 <section class="section pt-0" id="rute">
     <div class="container">
-        <h2 class="section-title"><i class="bi bi-signpost-split-fill text-green me-2"></i>Rute dan Estimasi Perjalanan ke Routa</h2>
+        <h2 class="section-title">Rute dan Estimasi Perjalanan ke Routa</h2>
 
         <div class="alert alert-warning small d-flex gap-2 align-items-start">
-            <i class="bi bi-exclamation-triangle-fill mt-1"></i>
+
             <div>Routa termasuk wilayah yang sulit dijangkau. Data bersumber dari laporan Pengadilan Agama Unaaha (sidang di Routa), BPS Kab. Konawe, dan pemberitaan; sisanya <strong>hitungan perkiraan</strong> (garis lurus × faktor kelokan jalan ÷ kecepatan rata-rata), dengan selisih bisa 20-30%. Kondisi jalan dan cuaca berubah. <strong>Tanyakan kondisi terbaru ke kantor BPP atau kecamatan sebelum berangkat.</strong></div>
         </div>
 
@@ -20,7 +20,7 @@
                 <div class="col-md-4">
                     <a class="btn btn-outline-green w-100 text-start" target="_blank" rel="noopener"
                        href="https://www.google.com/maps/dir/?api=1&origin={{ urlencode($o['query']) }}&destination={{ $dest }}&travelmode=driving">
-                        <i class="bi bi-sign-turn-right-fill me-2"></i><strong>Rute Google Maps dari {{ $o['name'] }}</strong>
+<strong>Rute Google Maps dari {{ $o['name'] }}</strong>
                         <span class="d-block small text-muted">{{ $o['note'] }}</span>
                     </a>
                 </div>
@@ -34,7 +34,7 @@
                     <tr><th></th><th>Rute 1: lewat Konawe Utara</th><th>Rute 2: lewat Kolaka, Malili, Danau Towuti</th></tr>
                 </thead>
                 <tbody>
-                    <tr><th>Jalur</th><td>Unaaha → Konawe Utara (Asera) → Wiwirano → jalan tambang/perkebunan → Routa</td><td>Unaaha → Kolaka Timur → Kolaka → Kolaka Utara (Lasusua) → Malili (Luwu Timur) → dermaga Danau Towuti → kapal → Routa</td></tr>
+                    <tr><th>Jalur</th><td>Unaaha / Konawe Utara (Asera) / Wiwirano / jalan tambang/perkebunan / Routa</td><td>Unaaha / Kolaka Timur / Kolaka / Kolaka Utara (Lasusua) / Malili (Luwu Timur) / dermaga Danau Towuti / kapal / Routa</td></tr>
                     <tr><th>Dari Unaaha</th><td>±320 km (BPS)<br>±9 jam, musim kering (laporan)</td><td>±430 km (hitungan)<br>±14 jam jalan + ±3 jam kapal; praktiknya ±2 hari (laporan: 32+ jam)</td></tr>
                     <tr><th>Dari Kendari</th><td>±380 km (+60 km ke Unaaha)<br>±10,5 jam</td><td>±490 km<br>±16 jam jalan + kapal; ±2 hari</td></tr>
                     <tr><th>Dari Kolaka</th><td>±400 km (lewat Unaaha dulu, +77 km)<br>±11 jam</td><td>±350 km (hitungan)<br>±12 jam jalan + ±3 jam kapal; 1-2 hari</td></tr>

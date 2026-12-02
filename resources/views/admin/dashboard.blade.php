@@ -7,7 +7,7 @@
     @foreach ($stats as $s)
         <div class="col-6 col-md-4 col-xl-3">
             <a href="{{ route($s['route']) }}" class="stat-card">
-                <i class="bi {{ $s['icon'] }}"></i>
+
                 <div class="stat-num">{{ number_format($s['value'], 0, ',', '.') }}</div>
                 <div class="stat-label">{{ $s['label'] }}</div>
             </a>
@@ -20,7 +20,7 @@
         <div class="card-box">
             <div class="d-flex justify-content-between align-items-center mb-3">
                 <h2 class="h6 fw-bold mb-0">Kegiatan Terbaru</h2>
-                <a href="{{ route('admin.activities.create') }}" class="btn btn-green btn-sm"><i class="bi bi-plus-lg"></i> Tambah Kegiatan</a>
+                <a href="{{ route('admin.activities.create') }}" class="btn btn-green btn-sm">Tambah Kegiatan</a>
             </div>
             @if ($latest->isEmpty())
                 <p class="text-muted mb-0">Belum ada kegiatan. Klik “Tambah Kegiatan” untuk mulai mendokumentasikan.</p>
@@ -83,8 +83,8 @@
                 </div>
             @endforeach
             <div class="d-grid gap-2">
-                <a href="{{ route('admin.locations.create') }}" class="btn btn-outline-green btn-sm"><i class="bi bi-geo-alt"></i> Tambah Titik Lokasi</a>
-                <a href="{{ route('admin.routes.create') }}" class="btn btn-outline-green btn-sm"><i class="bi bi-signpost-split"></i> Tambah Jalur</a>
+                <a href="{{ route('admin.locations.create') }}" class="btn btn-outline-green btn-sm">Tambah Titik Lokasi</a>
+                <a href="{{ route('admin.routes.create') }}" class="btn btn-outline-green btn-sm">Tambah Jalur</a>
             </div>
         </div>
     </div>

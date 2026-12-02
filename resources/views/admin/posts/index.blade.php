@@ -10,7 +10,7 @@
             <select name="status" class="form-select w-auto" aria-label="Status"><option value="">Semua status</option><option value="published" @selected(request('status') === 'published')>Terbit</option><option value="draft" @selected(request('status') === 'draft')>Draft</option></select>
             <button class="btn btn-outline-green">Filter</button>
         </form>
-        <a href="{{ route('admin.posts.create') }}" class="btn btn-green"><i class="bi bi-plus-lg"></i> Tulis Berita</a>
+        <a href="{{ route('admin.posts.create') }}" class="btn btn-green">Tulis Berita</a>
     </div>
     <div class="table-responsive">
         <table class="table align-middle">
@@ -23,9 +23,9 @@
                     <td class="small text-nowrap">{{ $p->published_at?->translatedFormat('d M Y H:i') ?? '-' }}</td>
                     <td><x-status-badge :status="$p->status" /></td>
                     <td class="text-end text-nowrap">
-                        @if ($p->status === 'published')<a href="{{ route('posts.show', $p->slug) }}" target="_blank" class="btn btn-sm btn-outline-secondary" aria-label="Lihat {{ $p->title }}"><i class="bi bi-box-arrow-up-right"></i></a>@endif
-                        <a href="{{ route('admin.posts.edit', $p) }}" class="btn btn-sm btn-outline-green" aria-label="Ubah {{ $p->title }}"><i class="bi bi-pencil"></i></a>
-                        <form method="POST" action="{{ route('admin.posts.destroy', $p) }}" class="d-inline" data-confirm="Hapus berita {{ $p->title }}?">@csrf @method('DELETE')<button class="btn btn-sm btn-outline-danger" aria-label="Hapus {{ $p->title }}"><i class="bi bi-trash"></i></button></form>
+                        @if ($p->status === 'published')<a href="{{ route('posts.show', $p->slug) }}" target="_blank" class="btn btn-sm btn-outline-secondary" aria-label="Lihat {{ $p->title }}"></a>@endif
+                        <a href="{{ route('admin.posts.edit', $p) }}" class="btn btn-sm btn-outline-green" aria-label="Ubah {{ $p->title }}">Ubah</a>
+                        <form method="POST" action="{{ route('admin.posts.destroy', $p) }}" class="d-inline" data-confirm="Hapus berita {{ $p->title }}?">@csrf @method('DELETE')<button class="btn btn-sm btn-outline-danger" aria-label="Hapus {{ $p->title }}">Hapus</button></form>
                     </td>
                 </tr>
             @empty

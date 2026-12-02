@@ -14,7 +14,7 @@
         <form method="GET" action="{{ route('search') }}" class="filter-bar mb-4" role="search">
             <label for="search-q" class="visually-hidden">Kata kunci</label>
             <div class="input-group">
-                <span class="input-group-text bg-white"><i class="bi bi-search"></i></span>
+                <span class="input-group-text bg-white"></span>
                 <input id="search-q" type="search" name="q" value="{{ $q }}" class="form-control" placeholder="Minimal 3 huruf…" maxlength="100">
                 <button class="btn btn-green">Cari</button>
             </div>

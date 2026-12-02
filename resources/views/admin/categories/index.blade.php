@@ -5,7 +5,7 @@
 @section('content')
 <div class="card-box">
     <div class="toolbar"><span class="text-muted small">Kategori dipakai untuk filter di halaman Kegiatan Pertanian.</span>
-        <a href="{{ route('admin.categories.create') }}" class="btn btn-green"><i class="bi bi-plus-lg"></i> Tambah Kategori</a></div>
+        <a href="{{ route('admin.categories.create') }}" class="btn btn-green">Tambah Kategori</a></div>
     <div class="table-responsive">
         <table class="table align-middle">
             <thead><tr><th>Nama</th><th>Jumlah Kegiatan</th><th class="text-end">Aksi</th></tr></thead>
@@ -15,9 +15,9 @@
                     <td class="fw-semibold">{{ $c->name }}<div class="small text-muted fw-normal">{{ $c->description }}</div></td>
                     <td>{{ $c->activities_count }}</td>
                     <td class="text-end text-nowrap">
-                        <a href="{{ route('admin.categories.edit', $c) }}" class="btn btn-sm btn-outline-green"><i class="bi bi-pencil"></i></a>
+                        <a href="{{ route('admin.categories.edit', $c) }}" class="btn btn-sm btn-outline-green">Ubah</a>
                         @can('manage-structure')
-                        <form method="POST" action="{{ route('admin.categories.destroy', $c) }}" class="d-inline" data-confirm="Hapus kategori {{ $c->name }}? Kegiatan di dalamnya menjadi tanpa kategori.">@csrf @method('DELETE')<button class="btn btn-sm btn-outline-danger"><i class="bi bi-trash"></i></button></form>
+                        <form method="POST" action="{{ route('admin.categories.destroy', $c) }}" class="d-inline" data-confirm="Hapus kategori {{ $c->name }}? Kegiatan di dalamnya menjadi tanpa kategori.">@csrf @method('DELETE')<button class="btn btn-sm btn-outline-danger">Hapus</button></form>
                         @endcan
                     </td>
                 </tr>

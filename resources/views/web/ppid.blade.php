@@ -27,12 +27,12 @@
                         <div class="list-group shadow-soft mb-2">
                             @foreach ($documents as $d)
                                 <a href="{{ route('documents.download', $d) }}" class="list-group-item list-group-item-action d-flex align-items-center gap-3">
-                                    <i class="bi bi-file-earmark-text fs-4 text-green" aria-hidden="true"></i>
+                                    <span class="doc-tag">PDF</span>
                                     <span class="flex-grow-1">
                                         <span class="fw-semibold d-block">{{ $d->title }}</span>
                                         <small class="text-muted">{{ $d->year ?: 'Tanpa tahun' }} &middot; {{ strtoupper($d->file_ext) }}, {{ $d->size_label }}</small>
                                     </span>
-                                    <i class="bi bi-download" aria-hidden="true"></i><span class="visually-hidden">Unduh</span>
+                                    Unduh
                                 </a>
                             @endforeach
                         </div>
@@ -44,15 +44,15 @@
                 <div class="info-card">
                     <h2 class="h5 fw-bold mb-3">Ajukan Permohonan</h2>
                     <p class="small text-muted">Informasi yang Anda cari belum ada di daftar? Kirim permohonan informasi atau pengaduan lewat formulir kontak.</p>
-                    <a href="{{ route('contact') }}" class="btn btn-green w-100 mb-2"><i class="bi bi-envelope me-1"></i> Kirim Permohonan</a>
-                    <a href="https://lapor.go.id" target="_blank" rel="noopener" class="btn btn-outline-green w-100">SP4N-LAPOR! <i class="bi bi-box-arrow-up-right ms-1"></i></a>
+                    <a href="{{ route('contact') }}" class="btn btn-green w-100 mb-2">Kirim Permohonan</a>
+                    <a href="https://lapor.go.id" target="_blank" rel="noopener" class="btn btn-outline-green w-100">SP4N-LAPOR!</a>
                 </div>
                 <div class="info-card mt-3">
                     <h2 class="h6 fw-bold mb-2">Kontak Kantor</h2>
                     <ul class="list-unstyled small mb-0 footer-contact text-muted">
-                        <li><i class="bi bi-geo-alt-fill"></i> <span>{{ $bpp->address ?: 'Alamat belum diisi' }}</span></li>
-                        <li><i class="bi bi-telephone-fill"></i> <span>{{ $bpp->phone ?: 'Telepon belum diisi' }}</span></li>
-                        <li><i class="bi bi-envelope-fill"></i> <span>{{ $bpp->email ?: 'Email belum diisi' }}</span></li>
+                        <li><span>{{ $bpp->address ?: 'Alamat belum diisi' }}</span></li>
+                        <li><span>{{ $bpp->phone ?: 'Telepon belum diisi' }}</span></li>
+                        <li><span>{{ $bpp->email ?: 'Email belum diisi' }}</span></li>
                     </ul>
                 </div>
             </aside>

@@ -30,13 +30,13 @@
                 </div>
 
                 @if ($activity->photos->isNotEmpty())
-                    <h2 class="h5 fw-bold mb-3"><i class="bi bi-images text-green me-2"></i>Foto Dokumentasi ({{ $activity->photos->count() }})</h2>
+                    <h2 class="h5 fw-bold mb-3">Foto Dokumentasi ({{ $activity->photos->count() }})</h2>
                     <div class="row g-3">
                         @foreach ($activity->photos as $photo)
                             <div class="col-6 col-md-4">
                                 <a href="{{ $photo->url }}" class="gallery-item" data-lightbox="detail" data-caption="{{ $photo->caption ?: $activity->title }}">
                                     <img src="{{ $photo->url }}" alt="{{ $photo->caption ?: $activity->title }}" loading="lazy">
-                                    <span class="zoom"><i class="bi bi-zoom-in"></i></span>
+                                    <span class="zoom"></span>
                                 </a>
                             </div>
                         @endforeach
@@ -48,12 +48,12 @@
                 <div class="info-card">
                     <h2 class="h5 fw-bold mb-3">Informasi Kegiatan</h2>
                     <ul class="list-unstyled meta-list mb-0">
-                        <li><i class="bi bi-tag-fill"></i> <span>{{ $activity->category?->name ?? 'Tanpa kategori' }}</span></li>
-                        <li><i class="bi bi-calendar3"></i> <span>{{ $activity->activity_date?->translatedFormat('l, d F Y') ?? 'Tanggal belum diisi' }}</span></li>
-                        <li><i class="bi bi-geo-alt-fill"></i> <span>{{ $activity->location_name ?: 'Lokasi belum diisi' }}@if ($activity->village) ({{ $activity->village->name }})@endif</span></li>
+                        <li><span>{{ $activity->category?->name ?? 'Tanpa kategori' }}</span></li>
+                        <li><span>{{ $activity->activity_date?->translatedFormat('l, d F Y') ?? 'Tanggal belum diisi' }}</span></li>
+                        <li><span>{{ $activity->location_name ?: 'Lokasi belum diisi' }}@if ($activity->village) ({{ $activity->village->name }})@endif</span></li>
                     </ul>
                 </div>
-                <a href="{{ route('activities.index') }}" class="btn btn-outline-green w-100 mt-3"><i class="bi bi-arrow-left me-1"></i> Kembali ke daftar kegiatan</a>
+                <a href="{{ route('activities.index') }}" class="btn btn-outline-green w-100 mt-3">Kembali ke daftar kegiatan</a>
             </aside>
         </div>
 

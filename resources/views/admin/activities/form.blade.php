@@ -31,12 +31,12 @@
                 <label class="form-label fw-semibold">Foto dokumentasi saat ini <span class="text-muted fw-normal">(centang untuk menghapus)</span></label>
                 <div class="preview-grid">
                     @foreach ($activity->photos as $p)
-                        <label class="photo-check"><img src="{{ $p->url }}" alt=""><input type="checkbox" name="remove_photos[]" value="{{ $p->id }}"><span><i class="bi bi-trash"></i> Hapus</span></label>
+                        <label class="photo-check"><img src="{{ $p->url }}" alt=""><input type="checkbox" name="remove_photos[]" value="{{ $p->id }}"><span>Hapus</span></label>
                     @endforeach
                 </div>
             </div>
         @endif
     </div>
-    <div class="mt-4 d-flex gap-2"><button class="btn btn-green"><i class="bi bi-save me-1"></i> Simpan</button><a href="{{ route('admin.activities.index') }}" class="btn btn-light">Batal</a></div>
+    <div class="mt-4 d-flex gap-2"><button class="btn btn-green">Simpan</button><a href="{{ route('admin.activities.index') }}" class="btn btn-light">Batal</a></div>
 </form>
 @endsection

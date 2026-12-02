@@ -3,10 +3,10 @@
     <div class="container">
         <div class="row align-items-center g-4">
             <div class="col-lg-6">
-                <div class="section-label"><i class="bi bi-play-circle-fill"></i> Kenali Tim Kami</div>
+                <div class="section-label">Kenali Tim Kami</div>
                 <h2 class="section-title">Penyuluh Pertanian {{ $bpp->name }}</h2>
                 <p class="text-muted">Tim penyuluh yang mendampingi petani di Kecamatan Routa. Video akan diputar otomatis saat bagian ini terlihat.</p>
-                <button type="button" class="btn btn-outline-success btn-sm" data-video-sound="#video-tim-player"><i class="bi bi-volume-mute-fill"></i> <span>Suara mati</span></button>
+                <button type="button" class="btn btn-outline-green btn-sm" data-video-sound="#video-tim-player"><span>Suara mati</span></button>
             </div>
             <div class="col-lg-6">
                 <div class="video-frame mx-auto">
