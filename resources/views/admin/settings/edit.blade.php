@@ -1,6 +1,7 @@
 @extends('admin.layouts.app')
 
 @section('title', 'Pengaturan Website')
+@section('subtitle', 'Tampilan beranda, informasi publik, media sosial, dan peta.')
 
 @section('content')
 @php $v = fn ($k) => $values[$k] ?? null; @endphp

@@ -1,6 +1,7 @@
 @extends('admin.layouts.app')
 
 @section('title', $activity->exists ? 'Edit Kegiatan' : 'Tambah Kegiatan')
+@section('subtitle', 'Kegiatan berstatus Draft tidak tampil di website sampai diterbitkan.')
 
 @section('content')
 <form method="POST" enctype="multipart/form-data" class="card-box" action="{{ $activity->exists ? route('admin.activities.update', $activity) : route('admin.activities.store') }}">

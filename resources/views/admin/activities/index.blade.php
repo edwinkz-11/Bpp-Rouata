@@ -1,6 +1,7 @@
 @extends('admin.layouts.app')
 
 @section('title', 'Kegiatan Pertanian')
+@section('subtitle', 'Dokumentasi kegiatan penyuluhan dan kunjungan lapangan.')
 
 @section('content')
 <div class="card-box">
@@ -20,7 +21,7 @@
             @forelse ($activities as $a)
                 <tr>
                     <td><img src="{{ $a->cover_url }}" class="thumb" alt=""></td>
-                    <td class="fw-semibold">{{ \Illuminate\Support\Str::limit($a->title, 55) }}<div class="small text-muted fw-normal">{{ $a->location_name }}</div></td>
+                    <td class="fw-semibold">{{ \Illuminate\Support\Str::limit($a->title, 90) }}<div class="small text-muted fw-normal">{{ $a->location_name }}</div></td>
                     <td>{{ $a->category?->name ?? '-' }}</td>
                     <td class="text-nowrap">{{ $a->activity_date?->translatedFormat('d M Y') ?? '-' }}</td>
                     <td>{{ $a->photos_count }}</td>

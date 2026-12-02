@@ -1,6 +1,7 @@
 @extends('admin.layouts.app')
 
 @section('title', 'Peta Wilayah — Titik Lokasi')
+@section('subtitle', 'Titik lokasi yang tampil di peta publik.')
 
 @section('content')
 <div class="card-box">

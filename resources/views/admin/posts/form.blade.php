@@ -1,6 +1,7 @@
 @extends('admin.layouts.app')
 
 @section('title', $post->exists ? 'Edit Berita' : 'Tulis Berita')
+@section('subtitle', 'Tulis isi berita, lalu pilih status terbit.')
 
 @section('content')
 <form method="POST" enctype="multipart/form-data" class="card-box" action="{{ $post->exists ? route('admin.posts.update', $post) : route('admin.posts.store') }}">

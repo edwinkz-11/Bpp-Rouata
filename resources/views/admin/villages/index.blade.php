@@ -1,6 +1,7 @@
 @extends('admin.layouts.app')
 
 @section('title', 'Data Desa')
+@section('subtitle', 'Daftar desa dan kelurahan di Kecamatan Routa.')
 
 @section('content')
 <div class="card-box">

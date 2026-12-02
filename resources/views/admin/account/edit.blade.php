@@ -1,6 +1,7 @@
 @extends('admin.layouts.app')
 
 @section('title', 'Akun Saya')
+@section('subtitle', 'Ubah nama, email, dan kata sandi akunmu.')
 
 @section('content')
 <form method="POST" action="{{ route('admin.account.update') }}" class="card-box" style="max-width: 720px" autocomplete="off">

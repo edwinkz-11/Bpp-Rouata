@@ -1,6 +1,7 @@
 @extends('admin.layouts.app')
 
 @section('title', 'Potensi Pertanian')
+@section('subtitle', 'Komoditas unggulan yang tampil di halaman Potensi Pertanian.')
 
 @section('content')
 <div class="card-box">

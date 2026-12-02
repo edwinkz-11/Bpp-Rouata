@@ -1,6 +1,7 @@
 @extends('admin.layouts.app')
 
 @section('title', $location->exists ? 'Edit Titik Lokasi' : 'Tambah Titik Lokasi')
+@section('subtitle', 'Tentukan titik di peta, lalu atur status verifikasi.')
 
 @push('styles')
     <link rel="stylesheet" href="{{ asset('vendor/leaflet/leaflet.css') }}">

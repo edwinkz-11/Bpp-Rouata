@@ -1,6 +1,7 @@
 @extends('admin.layouts.app')
 
 @section('title', $commodity->exists ? 'Edit Komoditas' : 'Tambah Komoditas')
+@section('subtitle', 'Isi nama, kategori, dan foto komoditas.')
 
 @section('content')
 <form method="POST" enctype="multipart/form-data" class="card-box" action="{{ $commodity->exists ? route('admin.commodities.update', $commodity) : route('admin.commodities.store') }}">

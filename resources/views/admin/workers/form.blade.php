@@ -1,6 +1,7 @@
 @extends('admin.layouts.app')
 
 @section('title', $worker->exists ? 'Edit Penyuluh' : 'Tambah Penyuluh')
+@section('subtitle', 'Nama, jabatan, wilayah binaan, dan foto penyuluh.')
 
 @section('content')
 <form method="POST" enctype="multipart/form-data" class="card-box" action="{{ $worker->exists ? route('admin.workers.update', $worker) : route('admin.workers.store') }}">

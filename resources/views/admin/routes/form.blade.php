@@ -1,6 +1,7 @@
 @extends('admin.layouts.app')
 
 @section('title', $route->exists ? 'Edit Jalur' : 'Tambah Jalur')
+@section('subtitle', 'Gambar jalur di peta atau tempel koordinat.')
 
 @push('styles')
     <link rel="stylesheet" href="{{ asset('vendor/leaflet/leaflet.css') }}">

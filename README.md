@@ -22,7 +22,7 @@ Sistem informasi untuk **Balai Penyuluhan Pertanian (BPP) Kecamatan Routa**. Pro
 
 ### Dashboard admin
 
-Alamat: `/admin`. Petugas dapat mengelola profil BPP dan kecamatan, data desa, kegiatan dan kategori, berita, dokumen, galeri, komoditas, titik peta dan jalur, data penyuluh, pesan masuk, pengaturan website, pengguna, serta melihat log aktivitas dan statistik kunjungan. Panduan pemakaian lengkap ada di [`docs/PANDUAN_ADMIN.md`](docs/PANDUAN_ADMIN.md).
+Alamat: `/admin`. Menu di sisi kiri dikelompokkan menjadi Utama, Konten, Data Wilayah, dan Sistem, dengan lencana jumlah pesan yang belum dibaca. Beranda dashboard menyapa petugas, menampilkan ringkasan data, kegiatan terbaru, statistik kunjungan, dan status pemetaan. Petugas dapat mengelola profil BPP dan kecamatan, data desa, kegiatan dan kategori, berita, dokumen, galeri, komoditas, titik peta dan jalur, data penyuluh, pesan masuk, pengaturan website, pengguna, serta melihat log aktivitas dan statistik kunjungan. Panduan pemakaian lengkap ada di [`docs/PANDUAN_ADMIN.md`](docs/PANDUAN_ADMIN.md).
 
 ![Dashboard admin](docs/screenshots/admin-dashboard.jpg)
 
@@ -37,9 +37,9 @@ Alamat: `/admin`. Petugas dapat mengelola profil BPP dan kecamatan, data desa, k
 | ![Daftar kegiatan admin](docs/screenshots/admin-kegiatan.jpg) | ![Form kegiatan admin](docs/screenshots/admin-form-kegiatan.jpg) |
 | Admin: daftar kegiatan | Admin: form kegiatan |
 
-Tampilan responsif untuk ponsel:
+Tampilan responsif untuk ponsel. Di dashboard admin, tabel otomatis berubah menjadi kartu agar mudah dibaca di layar kecil.
 
-<img src="docs/screenshots/beranda-mobile.jpg" alt="Beranda di ponsel" width="260">
+<img src="docs/screenshots/beranda-mobile.jpg" alt="Beranda di ponsel" width="240"> <img src="docs/screenshots/admin-mobile.jpg" alt="Daftar kegiatan admin di ponsel" width="240">
 
 Halaman login admin:
 
@@ -109,7 +109,7 @@ Tidak ada pendaftaran publik. Akun baru dibuat oleh Admin lewat menu Manajemen P
 php artisan test
 ```
 
-Suite berisi 99 tes yang mencakup halaman publik, autentikasi, keamanan admin, unggahan gambar, pencarian, SEO, dan struktur beranda. Tes yang sama berjalan otomatis di GitHub Actions.
+Suite berisi 103 tes yang mencakup halaman publik, autentikasi, keamanan admin, unggahan gambar, pencarian, SEO, serta struktur tampilan beranda dan dashboard admin. Tes yang sama berjalan otomatis di GitHub Actions.
 
 ## Struktur folder
 
@@ -122,7 +122,7 @@ app/Services                  pengolah gambar, pengambil berita Kementan
 config/                       routa.php, security.php, kementan.php
 database/                     migrasi, seeder, SQL
 resources/views               layouts, partials, web, admin
-public/css, public/js         gaya dan skrip, termasuk skrip peta
+public/css, public/js         gaya (site.css untuk publik, admin.css untuk dashboard) dan skrip, termasuk skrip peta
 docs/                         panduan admin dan screenshot
 tests/                        tes fitur dan unit
 ```
@@ -139,6 +139,13 @@ Beranda dan halaman Berita menampilkan judul, tanggal, gambar sampul, dan tautan
 - Aktifkan cron `php artisan schedule:run` setiap menit untuk cadangan database harian
 - Contoh konfigurasi produksi ada di `.env.production.example`
 - Cadangkan database dan folder `storage/app/public/` secara berkala
+
+## Tampilan dan aksesibilitas
+
+- Warna identitas: hijau tua `#14532D` dan `#15803D` dengan aksen kuning `#FACC15`, dipakai sama di website dan dashboard
+- Halaman memakai teks sebagai penanda (nomor, label, tombol bertulisan) dan tidak memakai ikon dekoratif. Penanda pada peta publik tetap memakai ikon karena fungsinya sebagai simbol kategori lokasi
+- Semua kolom pencarian dan filter di dashboard memiliki label untuk pembaca layar
+- Gerak animasi dimatikan otomatis bagi pengguna yang mengaktifkan pengurangan gerak di perangkatnya
 
 ## Catatan konten
 
