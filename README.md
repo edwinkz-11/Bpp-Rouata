@@ -1,203 +1,145 @@
-# Website BPP Routa (Laravel)
+# Website BPP Routa
 
-**Cara tercepat:** `./setup.sh` (butuh PHP 8.2+, Composer, MySQL) atau `docker compose up --build` (butuh Docker saja). Keduanya membuat proyek, mengatur .env, migrasi, dan akun admin otomatis.
+Sistem informasi untuk **Balai Penyuluhan Pertanian (BPP) Kecamatan Routa**. Proyek ini terdiri dari dua bagian: website publik untuk masyarakat dan petani, serta dashboard admin untuk petugas yang mengelola isinya. Dibangun dengan Laravel, Blade, dan Bootstrap, tanpa framework JavaScript tambahan.
 
-Sistem informasi pertanian untuk **BPP Routa (Balai Penyuluhan Pertanian Kecamatan Routa)**:
+![Beranda website publik](docs/screenshots/beranda.jpg)
 
-1. **Website publik**: Home, Profil Kecamatan, Kegiatan Pertanian (filter, pencarian, pagination, lightbox), Potensi Pertanian, Peta Wilayah (Leaflet + OpenStreetMap), Galeri, Tentang BPP.
-2. **Dashboard admin** (`/admin`): kelola profil, desa, kegiatan, galeri, komoditas, titik peta, jalur, penyuluh, pengaturan website, dan pengguna.
+## Isi proyek
 
-Teknologi: Laravel 11/12 (PHP 8.2+), Blade, Bootstrap 5.3, JavaScript murni, MySQL, Leaflet.js, OpenStreetMap. Tanpa React/Vue.
+### Website publik
 
-> Paket ini adalah **kode aplikasi** (app, database, routes, views, public, lang) yang ditempel di atas proyek Laravel baru. Folder `vendor/` dan kerangka Laravel diunduh Composer saat instalasi.
+| Halaman | Fungsi |
+|---|---|
+| Beranda | Ringkasan BPP, layanan utama, kegiatan terbaru, ikhtisar kecamatan, potensi, peta mini, berita, galeri |
+| Profil Kecamatan | Gambaran umum, sejarah, geografis, lingkungan, masyarakat, potensi pertanian, daftar desa |
+| Kegiatan Pertanian | Dokumentasi kegiatan dengan filter kategori, pencarian, dan foto yang bisa diperbesar |
+| Potensi Pertanian | Daftar komoditas per kategori |
+| Peta Wilayah | Titik lokasi dan jalur akses di atas peta OpenStreetMap (Leaflet) |
+| Berita | Berita yang ditulis BPP dan kabar terbaru dari situs Kementerian Pertanian |
+| Tentang BPP | Profil, visi, misi, tugas dan fungsi, struktur organisasi, video tim |
+| Informasi Publik | Dokumen unduhan, PPID, serta formulir kontak dan pengaduan |
+| Lainnya | Pencarian situs, galeri dokumentasi, kebijakan privasi, sitemap dan robots |
 
----
+### Dashboard admin
 
-## 1. Kebutuhan
+Alamat: `/admin`. Petugas dapat mengelola profil BPP dan kecamatan, data desa, kegiatan dan kategori, berita, dokumen, galeri, komoditas, titik peta dan jalur, data penyuluh, pesan masuk, pengaturan website, pengguna, serta melihat log aktivitas dan statistik kunjungan. Panduan pemakaian lengkap ada di [`docs/PANDUAN_ADMIN.md`](docs/PANDUAN_ADMIN.md).
 
-- PHP 8.2 atau lebih baru (ekstensi: `pdo_mysql`, `mbstring`, `fileinfo`, `gd` atau `imagick`, `json`)
-- Composer 2
-- MySQL 8 / MariaDB 10.6+
-- Koneksi internet pada peramban pengunjung (memuat Bootstrap, Leaflet, dan ubin peta OpenStreetMap dari CDN)
+![Dashboard admin](docs/screenshots/admin-dashboard.jpg)
 
-## 2. Instalasi
+## Tampilan
 
-```bash
-# a. Buat proyek Laravel baru
-composer create-project laravel/laravel bpp-routa
-cd bpp-routa
+| | |
+|---|---|
+| ![Kegiatan](docs/screenshots/kegiatan.jpg) | ![Profil kecamatan](docs/screenshots/profil-kecamatan.jpg) |
+| Kegiatan Pertanian | Profil Kecamatan |
+| ![Tentang BPP](docs/screenshots/tentang-bpp.jpg) | ![Kontak](docs/screenshots/kontak.jpg) |
+| Tentang BPP | Kontak dan Pengaduan |
+| ![Daftar kegiatan admin](docs/screenshots/admin-kegiatan.jpg) | ![Form kegiatan admin](docs/screenshots/admin-form-kegiatan.jpg) |
+| Admin: daftar kegiatan | Admin: form kegiatan |
 
-# b. Tempel paket ini ke proyek (dari folder paket ini)
-#    Cara cepat:  ./install.sh /path/ke/bpp-routa
-#    Cara manual: salin isi folder app, database, lang, public, resources, routes ke proyek (timpa jika ditanya)
+Tampilan responsif untuk ponsel:
 
-# c. Buat database
-mysql -u root -p < database/sql/00_create_database.sql
-#    (isinya: CREATE DATABASE bpp_pertanian_routa CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;)
-```
+<img src="docs/screenshots/beranda-mobile.jpg" alt="Beranda di ponsel" width="260">
 
-> **Penting:** paket ini menimpa file `database/migrations/0001_01_01_000000_create_users_table.php` bawaan Laravel (menambah kolom `role`) dan `database/seeders/DatabaseSeeder.php`, `app/Providers/AppServiceProvider.php`, `routes/web.php`.
+Halaman login admin:
 
-## 3. Konfigurasi `.env`
+<img src="docs/screenshots/admin-login.jpg" alt="Login admin" width="520">
 
-Salin `.env.example` menjadi `.env`, lalu ubah/tambahkan:
+## Teknologi
 
-```dotenv
-APP_NAME="BPP Routa"
-APP_ENV=local
-APP_DEBUG=true            # ubah ke false di server produksi
-APP_URL=http://127.0.0.1:8000
-APP_LOCALE=id
-APP_FALLBACK_LOCALE=en
+- Laravel 12 dan PHP 8.2 atau lebih baru
+- Blade, Bootstrap 5.3, JavaScript murni (aset dihosting lokal, tanpa CDN)
+- MySQL 8 atau MariaDB 10.6 (SQLite dipakai untuk tes otomatis)
+- Leaflet dan OpenStreetMap untuk peta
+- Docker dan GitHub Actions untuk pengembangan dan pengujian
 
-DB_CONNECTION=mysql
-DB_HOST=127.0.0.1
-DB_PORT=3306
-DB_DATABASE=bpp_pertanian_routa
-DB_USERNAME=root
-DB_PASSWORD=
+## Menjalankan di komputer sendiri
 
-SESSION_DRIVER=database
-FILESYSTEM_DISK=public
-
-# Akun admin pertama (dipakai seeder)
-ADMIN_NAME="Administrator BPP Routa"
-ADMIN_EMAIL=admin@contoh.go.id
-ADMIN_PASSWORD=GantiDenganSandiKuat123
-```
-
-Jika `ADMIN_PASSWORD` dikosongkan, seeder membuat kata sandi acak dan menampilkannya **sekali** di terminal.
-
-## 4. Migrasi, akun admin, dan storage
+Kebutuhan: PHP 8.2+ dengan ekstensi `pdo_mysql`, `mbstring`, `fileinfo`, `gd`; Composer 2; MySQL atau MariaDB.
 
 ```bash
+git clone https://github.com/edwinkz-11/Bpp-Rouata.git
+cd Bpp-Rouata
+composer install
+cp .env.example .env
 php artisan key:generate
-php artisan migrate --seed     # membuat semua tabel + akun admin + 7 kategori kegiatan + data dasar
-php artisan storage:link       # agar foto yang diunggah bisa diakses publik
+```
+
+Buat database kosong, lalu isi pengaturan database di `.env` (`DB_DATABASE`, `DB_USERNAME`, `DB_PASSWORD`). Untuk akun admin pertama, tambahkan `ADMIN_NAME`, `ADMIN_EMAIL`, dan `ADMIN_PASSWORD` di `.env`. Bila `ADMIN_PASSWORD` dikosongkan, seeder membuat kata sandi acak dan menampilkannya sekali di terminal.
+
+```bash
+php artisan migrate --seed
+php artisan storage:link
 php artisan serve
 ```
 
-- Website publik: <http://127.0.0.1:8000>
-- Login admin: <http://127.0.0.1:8000/admin/login>
+Website publik ada di `http://127.0.0.1:8000` dan login admin di `http://127.0.0.1:8000/admin/login`. Jalankan `migrate --seed` sebelum `config:cache`, karena seeder membaca `.env`.
 
-Jalankan `migrate --seed` **sebelum** `php artisan config:cache` (seeder membaca `.env`).
-
-### Batas unggah foto (php.ini)
-
-Aplikasi menerima foto sampai 4 MB per file (JPG, JPEG, PNG, WEBP). Bawaan PHP biasanya hanya 2 MB, jadi naikkan di `php.ini`:
-
-```ini
-upload_max_filesize = 8M
-post_max_size = 64M
-max_file_uploads = 30
-```
-
-## 5. Hak akses
-
-| Fitur | Admin | Editor |
-|---|---|---|
-| Kelola profil, kegiatan, galeri, komoditas, titik peta, jalur, pengaturan | ✔ | ✔ |
-| Hapus kegiatan / lokasi / jalur | semua | hanya yang ia buat sendiri |
-| Hapus desa, kategori, penyuluh | ✔ | ✘ (boleh tambah/edit) |
-| Manajemen pengguna | ✔ | ✘ |
-
-Tidak ada registrasi publik. Akun baru dibuat Admin di menu **Manajemen Pengguna**. Login dibatasi 5 percobaan/menit, kata sandi di-hash (bcrypt), semua form dilindungi CSRF, dan akses dashboard dijaga middleware `auth` + `EnsureRole`.
-
-## 6. Alur kerja petugas
-
-1. **Pengaturan Website**: slogan, foto hero, tautan media sosial (Instagram `bpp.routa` sudah terisi).
-2. **Profil BPP** dan **Profil Kecamatan**: isi alamat, telepon, email, visi-misi, sejarah, dll. Selama kosong, halaman publik menampilkan catatan "belum diisi" (tidak ada data karangan).
-3. **Data Desa** → **Potensi Pertanian** → **Kegiatan Pertanian** (unggah foto sampul + banyak foto dokumentasi) → **Galeri Dokumentasi** (unggah massal, ubah keterangan).
-4. **Peta Wilayah** dan **Data Jalur** (lihat bagian berikut).
-
-### Pemetaan bertahap (jalur yang belum terdata)
-
-- **Titik lokasi**: klik peta, geser penanda, isi koordinat manual, atau tombol **GPS** saat berada di lokasi (HP harus membuka situs lewat HTTPS agar GPS aktif).
-- **Jalur**: klik peta untuk menambah titik berurutan, geser titik untuk memperbaiki, klik kanan titik untuk menghapus. Bisa juga **menempel koordinat** (`lat, lng` per baris) atau **GeoJSON LineString** hasil rekam GPS. Berjalan kaki/berkendara sambil menambah titik GPS dari HP juga bisa.
-- **Status** setiap titik/jalur: `Draft` (tidak pernah tampil publik), `Belum Terverifikasi` (tampil dengan label peringatan; jalur putus-putus), `Terverifikasi`. Satu lagi syarat tampil: kotak **Tampilkan di peta publik** dicentang.
-- **Batas wilayah**: tempel GeoJSON batas kecamatan dari sumber resmi di **Pengaturan Website**. Kosong = tidak ditampilkan.
-- Pusat peta bawaan hanya sudut pandang awal kawasan Sulawesi Tenggara (bukan data lokasi). Setelah ada titik, peta otomatis menyesuaikan, atau atur pusat peta di Pengaturan Website.
-
-## 7. Struktur proyek
-
-```
-app/
-  Http/Controllers/Auth/LoginController.php
-  Http/Controllers/Web/*        # halaman publik
-  Http/Controllers/Admin/*      # dashboard & CRUD
-  Http/Middleware/EnsureRole.php
-  Http/Requests/*               # validasi per fitur
-  Models/*  (+ Concerns/DeletesImages)
-  Services/ImageService.php     # upload, nama unik, hapus file
-  Providers/AppServiceProvider.php   # Gate + data bersama view
-database/migrations, seeders, sql/
-lang/id/validation.php          # pesan validasi bahasa Indonesia
-public/css|js|images            # site.css, admin.css, public-map.js, admin-map.js, ...
-resources/views/{layouts,partials,components,web,admin}
-routes/web.php
-```
-
-## 8. Skema database
-
-Mengikuti SQL yang Anda berikan (users, password_reset_tokens, sessions, profiles, villages, activity_categories, activities, activity_photos, commodities, locations, routes) dengan foreign key, index, dan relasi Eloquent. **Tambahan** agar semua fitur di brief berjalan:
-
-- `profiles`: kolom `type` (`bpp`/`kecamatan`), `tasks_functions`, `geography`, `environment`, `society`, `agriculture_potential`
-- `commodities`: `location_note`, `extra_info`
-- `locations`: `extra_info`
-- tabel baru `extension_workers` (data penyuluh) dan `settings` (slogan, media sosial, foto hero, pusat peta, batas wilayah)
-
-Tabel `routes` dimodelkan sebagai `App\Models\MapRoute` agar tidak bentrok dengan facade `Route`.
-
-## 9. Keamanan upload foto
-
-Validasi format `jpg, jpeg, png, webp` dan ukuran maks 4 MB; ekstensi ditentukan dari isi file (bukan nama file); nama file diganti UUID; disimpan di `storage/app/public/{kegiatan,galeri,komoditas,lokasi,...}`; path disimpan di database; file otomatis dihapus saat data dihapus atau fotonya diganti. SVG tidak diterima untuk unggahan.
-
-## 10. Produksi
-
-- `APP_DEBUG=false`, `APP_ENV=production`, HTTPS aktif.
-- `php artisan config:cache && php artisan route:cache && php artisan view:cache`
-- Arahkan document root server ke folder `public/`.
-- Cadangkan database dan folder `storage/app/public/` secara berkala.
-
-## 11. Soal foto dan konten
-
-Paket ini **tidak menyertakan foto unduhan dari internet** (hak cipta milik pemotret/akun Instagram). Sebelum ada foto, halaman memakai ilustrasi netral (`public/images/hero-default.svg`, `placeholder.svg`). Foto resmi BPP (mis. dari Instagram `@bpp.routa`) diunggah petugas lewat dashboard. Logo bawaan: `public/images/logo-kementan.png` (dapat diganti di Profil BPP).
-
-## Struktur organisasi, video tim, dan data penyuluh
-- Gambar struktur (`public/images/struktur-bpp-routa.jpg`) tampil di halaman **Tentang BPP**; klik untuk memperbesar.
-- Video tim (`public/videos/tim-bpp-routa.mp4`, dibuat dari 7 kartu perkenalan) ada di Home dan Tentang BPP. Video otomatis diputar saat terlihat saat di-scroll dan dijeda saat keluar layar. Video dibisukan karena browser hanya mengizinkan autoplay tanpa suara (ada tombol suara).
-- Admin dapat mengganti gambar struktur dan video di **Pengaturan Website** (video MP4/WebM maks. 50 MB).
-- `WorkerSeeder` mengisi 7 penyuluh (nama, jabatan, wilayah, foto) dari bagan struktur. Edit di menu Penyuluh jika ada yang kurang tepat.
-
-## Berita dari situs Kementan
-- Menu **Berita** (`/berita`) dan bagian "Kabar Terbaru Kementerian Pertanian" di Home mengambil daftar berita dari **pertanian.go.id**.
-- Yang ditampilkan hanya judul, tanggal, gambar sampul, dan tautan. Isi berita dibaca di situs Kementan (sumber dicantumkan di halaman).
-- Hasil di-cache 3 jam (`KEMENTAN_NEWS_CACHE_MINUTES`). Jika situs Kementan tidak bisa diakses, tampil cache terakhir, atau tombol menuju situs Kementan.
-- Matikan dengan `KEMENTAN_NEWS_ENABLED=false` di `.env`. Server hosting harus bisa mengakses internet keluar (HTTPS).
-- Kode: `app/Services/KementanNewsService.php`, pengaturan di `config/kementan.php`.
-- Jika Kementan mengubah tampilan situsnya dan berita berhenti muncul, perbaiki fungsi `parse()` di service tersebut.
-
-## Isi awal data Kecamatan Routa
-```
-php artisan db:seed --class=RoutaContentSeeder
-```
-Mengisi profil kecamatan (hanya kolom yang masih kosong), daftar desa/kelurahan tanpa koordinat, dan komoditas padi sawah, lengkap dengan sumbernya. Aman dijalankan ulang. Cocokkan angka dengan publikasi BPS "Kecamatan Routa Dalam Angka".
-
-## Foto kegiatan (KegiatanFotoSeeder)
-
-21 foto dokumentasi dimasukkan sebagai 9 album kegiatan (7 terbit, 2 draft yang perlu dicek):
+### Dengan Docker
 
 ```bash
-php artisan storage:link
-php artisan db:seed --class=KegiatanFotoSeeder
+docker compose up --build
 ```
 
-Aman dijalankan ulang (album berjudul sama dilewati). Album draft tidak tampil publik; terbitkan lewat Admin > Kegiatan setelah lokasi dipastikan.
+Sebelum dipakai, ubah kredensial contoh di `docker-compose.yml`. Pengaturan itu hanya untuk pengembangan lokal.
 
----
+## Peran dan hak akses
 
-## Fitur tambahan (pembaruan standar situs instansi)
+| Kemampuan | Admin | Editor |
+|---|---|---|
+| Kelola profil, kegiatan, berita, galeri, komoditas, peta | Ya | Ya |
+| Hapus data milik orang lain | Ya | Tidak |
+| Pengaturan website dan manajemen pengguna | Ya | Tidak |
+| Log aktivitas | Ya | Tidak |
 
-Berita BPP sendiri, dokumen dan PPID, formulir kontak dan pengaduan, pencarian, SEO (sitemap, robots, Open Graph, structured data), header keamanan, log aktivitas admin, statistik kunjungan, optimasi gambar WebP, aset lokal tanpa CDN, backup database, aksesibilitas dasar, tes otomatis, dan GitHub Actions. Penjelasan pemakaian ada di [`docs/PANDUAN_ADMIN.md`](docs/PANDUAN_ADMIN.md). Contoh konfigurasi server produksi ada di `.env.production.example`.
+Tidak ada pendaftaran publik. Akun baru dibuat oleh Admin lewat menu Manajemen Pengguna.
 
-Setelah menarik pembaruan ini, jalankan `php artisan migrate` (ada 5 tabel baru).
+## Keamanan
+
+- Login dibatasi jumlah percobaannya per alamat IP, kata sandi di-hash, dan semua formulir dilindungi CSRF
+- Header keamanan (CSP, X-Frame-Options, nosniff, Referrer-Policy, HSTS saat HTTPS)
+- Halaman admin tidak disimpan di cache dan tidak diindeks mesin pencari
+- Unggahan foto divalidasi dari isi file, diganti nama acak, dan dikonversi ke WebP
+- Formulir kontak memakai honeypot dan pembatasan laju
+- Statistik kunjungan tidak menyimpan alamat IP maupun cookie pelacak
+
+## Pengujian
+
+```bash
+php artisan test
+```
+
+Suite berisi 99 tes yang mencakup halaman publik, autentikasi, keamanan admin, unggahan gambar, pencarian, SEO, dan struktur beranda. Tes yang sama berjalan otomatis di GitHub Actions.
+
+## Struktur folder
+
+```
+app/Http/Controllers/Web      halaman publik
+app/Http/Controllers/Admin    dashboard dan CRUD
+app/Http/Middleware           peran, header keamanan, pencatat kunjungan
+app/Models                    model Eloquent
+app/Services                  pengolah gambar, pengambil berita Kementan
+config/                       routa.php, security.php, kementan.php
+database/                     migrasi, seeder, SQL
+resources/views               layouts, partials, web, admin
+public/css, public/js         gaya dan skrip, termasuk skrip peta
+docs/                         panduan admin dan screenshot
+tests/                        tes fitur dan unit
+```
+
+## Berita dari situs Kementan
+
+Beranda dan halaman Berita menampilkan judul, tanggal, gambar sampul, dan tautan berita dari pertanian.go.id. Isi berita dibaca di situs sumbernya. Hasil disimpan sementara selama 3 jam. Fitur ini dapat dimatikan dengan `KEMENTAN_NEWS_ENABLED=false`, dan server perlu akses internet keluar untuk memakainya.
+
+## Penerapan di server
+
+- Atur `APP_ENV=production`, `APP_DEBUG=false`, dan aktifkan HTTPS
+- Jalankan `php artisan config:cache route:cache view:cache`
+- Arahkan document root ke folder `public/`
+- Aktifkan cron `php artisan schedule:run` setiap menit untuk cadangan database harian
+- Contoh konfigurasi produksi ada di `.env.production.example`
+- Cadangkan database dan folder `storage/app/public/` secara berkala
+
+## Catatan konten
+
+Foto dokumentasi dan data kegiatan diunggah dan dikelola petugas lewat dashboard. Seeder hanya menyediakan data awal untuk percobaan, jadi periksa dan sesuaikan isinya sebelum dipublikasikan. Foto komoditas dari Wikimedia Commons bersifat ilustrasi sementara sampai diganti foto lapangan.

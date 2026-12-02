@@ -46,6 +46,6 @@
             <x-field name="boundary_geojson" type="textarea" rows="6" label="Batas wilayah Kecamatan (GeoJSON, opsional)" :value="$v('boundary_geojson')" help="Tempel GeoJSON batas wilayah dari sumber resmi. Jika kosong, batas tidak ditampilkan." />
         </div>
     </div>
-    <button class="btn btn-green"><i class="bi bi-save me-1"></i> Simpan Pengaturan</button>
+    <button class="btn btn-green">Simpan Pengaturan</button>
 </form>
 @endsection

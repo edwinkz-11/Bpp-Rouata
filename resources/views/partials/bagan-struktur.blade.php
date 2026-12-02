@@ -5,7 +5,7 @@
     $members = $rest->diff($staff);
 @endphp
 
-<h2 class="section-title mt-5"><i class="bi bi-diagram-3-fill text-green me-2"></i>Struktur Organisasi BPP Routa</h2>
+<h2 class="section-title mt-5">Struktur Organisasi BPP Routa</h2>
 
 @if ($workers->isEmpty())
     <x-empty icon="bi-people" title="Data struktur belum diisi" text="Petugas menambahkan data penyuluh melalui dashboard admin." />
@@ -21,7 +21,7 @@
                                 @if ($w->photo_url)
                                     <img src="{{ $w->photo_url }}" alt="{{ $w->name }}" class="org-photo" loading="lazy">
                                 @else
-                                    <div class="org-photo worker-ph"><i class="bi bi-person-fill"></i></div>
+                                    <div class="org-photo worker-ph"></div>
                                 @endif
                                 <div class="org-name">{{ $w->name }}</div>
                                 @if ($w->position)<div class="org-pos">{{ $w->position }}</div>@endif

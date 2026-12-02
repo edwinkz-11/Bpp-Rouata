@@ -16,6 +16,6 @@
             <input type="password" id="f-password_confirmation" name="password_confirmation" class="form-control" autocomplete="new-password">
         </div>
     </div>
-    <div class="mt-4 d-flex gap-2"><button class="btn btn-green"><i class="bi bi-save me-1"></i> Simpan</button><a href="{{ route('admin.users.index') }}" class="btn btn-light">Batal</a></div>
+    <div class="mt-4 d-flex gap-2"><button class="btn btn-green">Simpan</button><a href="{{ route('admin.users.index') }}" class="btn btn-light">Batal</a></div>
 </form>
 @endsection

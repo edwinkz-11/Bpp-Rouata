@@ -57,7 +57,7 @@
                 </span>
             </a>
             <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav" aria-controls="mainNav" aria-expanded="false" aria-label="Buka menu">
-                <i class="bi bi-list fs-2"></i>
+                <span class="navbar-toggler-icon"></span>
             </button>
             <div class="collapse navbar-collapse justify-content-end" id="mainNav">
                 <ul class="navbar-nav gap-xxl-1 mt-3 mt-xxl-0">
@@ -80,8 +80,9 @@
                 <form class="nav-search ms-xxl-2 mt-3 mt-xxl-0" action="{{ route('search') }}" method="GET" role="search">
                     <label for="nav-q" class="visually-hidden">Cari di situs</label>
                     <input id="nav-q" type="search" name="q" value="{{ request()->routeIs('search') ? request('q') : '' }}" class="form-control form-control-sm" placeholder="Cari…" minlength="3" maxlength="100">
-                    <button class="btn btn-sm btn-green" aria-label="Cari"><i class="bi bi-search"></i></button>
+                    <button class="btn btn-sm btn-outline-light" aria-label="Cari">Cari</button>
                 </form>
+                <a href="{{ route('contact') }}" class="btn btn-sm btn-accent ms-xxl-2 mt-3 mt-xxl-0 px-3">Hubungi Kami</a>
             </div>
         </div>
     </nav>
@@ -105,9 +106,9 @@
             <div class="col-md-6 col-lg-4">
                 <h6 class="footer-title">Kontak Kantor</h6>
                 <ul class="list-unstyled small mb-0 footer-contact">
-                    <li><i class="bi bi-geo-alt-fill"></i><span>{{ $bpp->address ?: 'Alamat kantor belum diisi' }}</span></li>
-                    <li><i class="bi bi-telephone-fill"></i><span>{{ $bpp->phone ?: 'Nomor telepon belum diisi' }}</span></li>
-                    <li><i class="bi bi-envelope-fill"></i><span>{{ $bpp->email ?: 'Email belum diisi' }}</span></li>
+                    <li><b class="fc-k">Alamat</b><span>{{ $bpp->address ?: 'Alamat kantor belum diisi' }}</span></li>
+                    <li><b class="fc-k">Telepon</b><span>{{ $bpp->phone ?: 'Nomor telepon belum diisi' }}</span></li>
+                    <li><b class="fc-k">Email</b><span>{{ $bpp->email ?: 'Email belum diisi' }}</span></li>
                 </ul>
             </div>
             <div class="col-md-6 col-lg-4">
@@ -115,7 +116,7 @@
                 <div class="d-flex gap-2 mb-3">
                     @foreach ([['instagram_url', 'bi-instagram', 'Instagram'], ['facebook_url', 'bi-facebook', 'Facebook'], ['youtube_url', 'bi-youtube', 'YouTube'], ['tiktok_url', 'bi-tiktok', 'TikTok']] as [$key, $icon, $label])
                         @if (! empty($site[$key]))
-                            <a class="social-btn" href="{{ $site[$key] }}" target="_blank" rel="noopener" aria-label="{{ $label }}"><i class="bi {{ $icon }}"></i></a>
+                            <a class="social-btn" href="{{ $site[$key] }}" target="_blank" rel="noopener" aria-label="{{ $label }}">{{ $label }}</a>
                         @endif
                     @endforeach
                 </div>
@@ -142,9 +143,9 @@
         <div class="modal-content bg-dark border-0">
             <div class="modal-body p-0 position-relative text-center">
                 <button type="button" class="btn-close btn-close-white lb-close" data-bs-dismiss="modal" aria-label="Tutup"></button>
-                <button type="button" class="lb-nav lb-prev" aria-label="Sebelumnya"><i class="bi bi-chevron-left"></i></button>
+                <button type="button" class="lb-nav lb-prev" aria-label="Sebelumnya">&lsaquo;</button>
                 <img id="lb-img" src="" alt="Foto dokumentasi" class="img-fluid">
-                <button type="button" class="lb-nav lb-next" aria-label="Berikutnya"><i class="bi bi-chevron-right"></i></button>
+                <button type="button" class="lb-nav lb-next" aria-label="Berikutnya">&rsaquo;</button>
                 <div class="lb-caption" id="lb-caption"></div>
             </div>
         </div>

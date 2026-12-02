@@ -11,7 +11,7 @@
         <div class="row g-4">
             <div class="col-lg-7">
                 @if (session('sent'))
-                    <div class="alert alert-success" role="status"><i class="bi bi-check-circle-fill me-1"></i> Pesan Anda sudah kami terima. Petugas akan menindaklanjuti lewat kontak yang Anda cantumkan.</div>
+                    <div class="alert alert-success" role="status">Pesan Anda sudah kami terima. Petugas akan menindaklanjuti lewat kontak yang Anda cantumkan.</div>
                 @endif
 
                 <form method="POST" action="{{ route('contact.store') }}" class="info-card" novalidate>
@@ -61,7 +61,7 @@
                         </div>
                     </div>
                     <p class="small text-muted mt-3 mb-0">Data yang Anda kirim hanya dipakai untuk menindaklanjuti pesan. Lihat <a href="{{ route('privacy') }}">Kebijakan Privasi</a>.</p>
-                    <button class="btn btn-green mt-3"><i class="bi bi-send me-1"></i> Kirim Pesan</button>
+                    <button class="btn btn-green mt-3">Kirim Pesan</button>
                 </form>
             </div>
 
@@ -69,15 +69,15 @@
                 <div class="info-card mb-3">
                     <h2 class="h5 fw-bold mb-3">Kontak Kantor</h2>
                     <ul class="list-unstyled mb-0 footer-contact text-muted">
-                        <li><i class="bi bi-geo-alt-fill"></i> <span>{{ $bpp->address ?: 'Alamat belum diisi' }}</span></li>
-                        <li><i class="bi bi-telephone-fill"></i> <span>{{ $bpp->phone ?: 'Telepon belum diisi' }}</span></li>
-                        <li><i class="bi bi-envelope-fill"></i> <span>{{ $bpp->email ?: 'Email belum diisi' }}</span></li>
+                        <li><span>{{ $bpp->address ?: 'Alamat belum diisi' }}</span></li>
+                        <li><span>{{ $bpp->phone ?: 'Telepon belum diisi' }}</span></li>
+                        <li><span>{{ $bpp->email ?: 'Email belum diisi' }}</span></li>
                     </ul>
                 </div>
                 <div class="info-card">
                     <h2 class="h6 fw-bold mb-2">Kanal pengaduan nasional</h2>
                     <p class="small text-muted">Pengaduan pelayanan publik juga dapat disampaikan lewat SP4N-LAPOR!, kanal pengaduan pemerintah.</p>
-                    <a href="https://lapor.go.id" target="_blank" rel="noopener" class="btn btn-outline-green btn-sm">Buka lapor.go.id <i class="bi bi-box-arrow-up-right ms-1"></i></a>
+                    <a href="https://lapor.go.id" target="_blank" rel="noopener" class="btn btn-outline-green btn-sm">Buka lapor.go.id</a>
                 </div>
             </aside>
         </div>

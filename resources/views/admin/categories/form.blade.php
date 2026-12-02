@@ -9,6 +9,6 @@
         <x-field name="name" label="Nama Kategori" :value="$category->name" :required="true" />
         <x-field name="description" type="textarea" rows="3" label="Deskripsi (opsional)" :value="$category->description" />
     </div>
-    <div class="mt-4 d-flex gap-2"><button class="btn btn-green"><i class="bi bi-save me-1"></i> Simpan</button><a href="{{ route('admin.categories.index') }}" class="btn btn-light">Batal</a></div>
+    <div class="mt-4 d-flex gap-2"><button class="btn btn-green">Simpan</button><a href="{{ route('admin.categories.index') }}" class="btn btn-light">Batal</a></div>
 </form>
 @endsection

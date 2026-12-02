@@ -6,12 +6,12 @@
 <div class="card-box">
     <div class="toolbar">
         <form method="GET" class="d-flex gap-2 flex-wrap">
-            <input type="search" name="q" value="{{ request('q') }}" class="form-control w-auto" placeholder="Cari lokasi…">
-            <select name="category" class="form-select w-auto"><option value="">Semua kategori</option>@foreach (\App\Models\Location::CATEGORIES as $k => $c)<option value="{{ $k }}" @selected(request('category') === $k)>{{ $c['label'] }}</option>@endforeach</select>
-            <select name="status" class="form-select w-auto"><option value="">Semua status</option>@foreach (\App\Models\Location::STATUSES as $k => $v)<option value="{{ $k }}" @selected(request('status') === $k)>{{ $v }}</option>@endforeach</select>
+            <input aria-label="Kolom pencarian" type="search" name="q" value="{{ request('q') }}" class="form-control w-auto" placeholder="Cari lokasi…">
+            <select aria-label="Filter kategori" name="category" class="form-select w-auto"><option value="">Semua kategori</option>@foreach (\App\Models\Location::CATEGORIES as $k => $c)<option value="{{ $k }}" @selected(request('category') === $k)>{{ $c['label'] }}</option>@endforeach</select>
+            <select aria-label="Filter status" name="status" class="form-select w-auto"><option value="">Semua status</option>@foreach (\App\Models\Location::STATUSES as $k => $v)<option value="{{ $k }}" @selected(request('status') === $k)>{{ $v }}</option>@endforeach</select>
             <button class="btn btn-outline-green">Filter</button>
         </form>
-        <a href="{{ route('admin.locations.create') }}" class="btn btn-green"><i class="bi bi-plus-lg"></i> Tambah Titik</a>
+        <a href="{{ route('admin.locations.create') }}" class="btn btn-green">Tambah Titik</a>
     </div>
     <div class="table-responsive">
         <table class="table align-middle">
@@ -26,9 +26,9 @@
                     <td><x-status-badge :status="$l->verification_status" /></td>
                     <td>{!! $l->is_published ? '<span class="badge text-bg-success">Tampil</span>' : '<span class="badge text-bg-secondary">Disembunyikan</span>' !!}</td>
                     <td class="text-end text-nowrap">
-                        <a href="{{ route('admin.locations.edit', $l) }}" class="btn btn-sm btn-outline-green"><i class="bi bi-pencil"></i></a>
+                        <a href="{{ route('admin.locations.edit', $l) }}" class="btn btn-sm btn-outline-green">Ubah</a>
                         @can('delete-record', $l)
-                        <form method="POST" action="{{ route('admin.locations.destroy', $l) }}" class="d-inline" data-confirm="Hapus lokasi {{ $l->name }}?">@csrf @method('DELETE')<button class="btn btn-sm btn-outline-danger"><i class="bi bi-trash"></i></button></form>
+                        <form method="POST" action="{{ route('admin.locations.destroy', $l) }}" class="d-inline" data-confirm="Hapus lokasi {{ $l->name }}?">@csrf @method('DELETE')<button class="btn btn-sm btn-outline-danger">Hapus</button></form>
                         @endcan
                     </td>
                 </tr>

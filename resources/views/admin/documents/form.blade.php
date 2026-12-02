@@ -16,6 +16,6 @@
         @endif
         <x-field name="is_published" type="checkbox" label="Tampilkan di website" :value="$document->is_published" />
     </div>
-    <div class="mt-4 d-flex gap-2"><button class="btn btn-green"><i class="bi bi-save me-1"></i> Simpan</button><a href="{{ route('admin.documents.index') }}" class="btn btn-light">Batal</a></div>
+    <div class="mt-4 d-flex gap-2"><button class="btn btn-green">Simpan</button><a href="{{ route('admin.documents.index') }}" class="btn btn-light">Batal</a></div>
 </form>
 @endsection

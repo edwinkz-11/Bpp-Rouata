@@ -25,11 +25,11 @@
                     @foreach ($blocks as [$title, $icon, $text])
                         <div class="col-12">
                             <div class="info-card">
-                                <h2 class="h5 fw-bold"><i class="bi {{ $icon }} text-green me-2"></i>{{ $title }}</h2>
+                                <h2 class="h5 fw-bold">{{ $title }}</h2>
                                 @if ($text)
                                     <div class="text-muted prose">{!! nl2br(e($text)) !!}</div>
                                 @else
-                                    <p class="placeholder-note mb-0"><i class="bi bi-pencil-square"></i> Informasi ini belum diisi oleh petugas.</p>
+                                    <p class="placeholder-note mb-0">Informasi ini belum diisi oleh petugas.</p>
                                 @endif
                             </div>
                         </div>
@@ -39,9 +39,9 @@
 
             <aside class="col-lg-4">
                 <div class="info-card sticky-lg-top" style="top: 100px">
-                    <h2 class="h5 fw-bold"><i class="bi bi-houses text-green me-2"></i>Daftar Desa</h2>
+                    <h2 class="h5 fw-bold">Daftar Desa</h2>
                     @if ($villages->isEmpty())
-                        <p class="placeholder-note mb-0"><i class="bi bi-pencil-square"></i> Daftar desa belum diisi.</p>
+                        <p class="placeholder-note mb-0">Daftar desa belum diisi.</p>
                     @else
                         <p class="small text-muted">{{ $villages->count() }} desa/kelurahan tercatat.</p>
                         <ul class="list-group list-group-flush">
@@ -53,7 +53,7 @@
                             @endforeach
                         </ul>
                     @endif
-                    <a href="{{ route('map') }}" class="btn btn-green w-100 mt-3"><i class="bi bi-geo-alt-fill me-1"></i> Lihat di Peta</a>
+                    <a href="{{ route('map') }}" class="btn btn-green w-100 mt-3">Lihat di Peta</a>
                 </div>
             </aside>
         </div>

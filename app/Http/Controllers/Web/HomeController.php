@@ -21,12 +21,17 @@ class HomeController extends Controller
             'district' => Profile::district(),
             'activities' => Activity::published()->with(['category', 'photos'])
                 ->orderByDesc('activity_date')->orderByDesc('id')->take(3)->get(),
-            'commodities' => Commodity::active()->latest('id')->get(),
+            'commodities' => Commodity::active()->latest('id')->take(12)->get(),
             'photos' => ActivityPhoto::whereHas('activity', fn ($q) => $q->published())->latest('id')->take(6)->get(),
             'posts' => Post::published()->latest('published_at')->latest('id')->take(3)->get(),
             'news' => $news->latest(3),
             'mapConfig' => $this->miniMapConfig(),
             'hasLocations' => Location::visible()->exists(),
+            'stats' => [
+                'desa' => \App\Models\Village::count(),
+                'kegiatan' => Activity::published()->count(),
+                'penyuluh' => \App\Models\ExtensionWorker::count(),
+            ],
         ]);
     }
 

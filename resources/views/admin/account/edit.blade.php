@@ -16,6 +16,6 @@
             <input type="password" id="f-password_confirmation" name="password_confirmation" class="form-control" autocomplete="new-password">
         </div>
     </div>
-    <div class="mt-4"><button class="btn btn-green"><i class="bi bi-save me-1"></i> Simpan</button></div>
+    <div class="mt-4"><button class="btn btn-green">Simpan</button></div>
 </form>
 @endsection

@@ -13,7 +13,7 @@
                 <div class="col-lg-6">
                     <label for="doc-q" class="visually-hidden">Kata kunci</label>
                     <div class="input-group">
-                        <span class="input-group-text bg-white"><i class="bi bi-search"></i></span>
+                        <span class="input-group-text bg-white"></span>
                         <input id="doc-q" type="search" name="q" value="{{ $search }}" class="form-control" placeholder="Cari judul atau isi dokumen…">
                     </div>
                 </div>
@@ -43,7 +43,7 @@
             <div class="list-group shadow-soft">
                 @foreach ($documents as $d)
                     <div class="list-group-item d-flex flex-wrap align-items-center gap-3 py-3">
-                        <i class="bi bi-file-earmark-text fs-3 text-green" aria-hidden="true"></i>
+                        <span class="doc-tag">PDF</span>
                         <div class="flex-grow-1">
                             <div class="fw-semibold">{{ $d->title }}</div>
                             <div class="small text-muted">
@@ -53,7 +53,7 @@
                             </div>
                             @if ($d->description)<div class="small text-muted mt-1">{{ $d->description }}</div>@endif
                         </div>
-                        <a href="{{ route('documents.download', $d) }}" class="btn btn-outline-green btn-sm" aria-label="Unduh {{ $d->title }}"><i class="bi bi-download me-1"></i> Unduh</a>
+                        <a href="{{ route('documents.download', $d) }}" class="btn btn-outline-green btn-sm" aria-label="Unduh {{ $d->title }}">Unduh</a>
                     </div>
                 @endforeach
             </div>

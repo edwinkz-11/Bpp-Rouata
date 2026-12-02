@@ -1,6 +1,6 @@
 <section class="section">
     <div class="container">
-        <div class="section-label"><i class="bi bi-camera-fill"></i> Pemandangan Routa</div>
+        <div class="section-label">Pemandangan Routa</div>
         <h2 class="section-title">Wilayah Kecamatan Routa</h2>
         <div class="row g-3">
             @foreach ([['routa-danau.jpg', 'Danau berair biru jernih dikelilingi hutan'], ['routa-padang.jpg', 'Padang rumput, danau, dan perahu dengan latar perbukitan'], ['routa-udara-2.jpg', 'Foto udara permukiman dan lembah Routa'], ['routa-udara-1.jpg', 'Foto udara permukiman dan perkebunan Routa'], ['routa-satelit.jpg', 'Citra satelit wilayah Kecamatan Routa (tangkapan Google Maps)']] as [$f, $cap])
