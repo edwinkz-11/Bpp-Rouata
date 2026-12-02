@@ -1,8 +1,25 @@
 @extends('admin.layouts.app')
 
 @section('title', 'Dashboard')
+@section('subtitle', now()->translatedFormat('l, d F Y'))
 
 @section('content')
+@php
+    $hour = (int) now()->format('G');
+    $salam = $hour < 11 ? 'pagi' : ($hour < 15 ? 'siang' : ($hour < 18 ? 'sore' : 'malam'));
+    $firstName = \Illuminate\Support\Str::before(auth()->user()->name, ' ');
+@endphp
+<section class="welcome">
+    <div>
+        <h2>Selamat {{ $salam }}, {{ $firstName }}</h2>
+        <p>Berikut ringkasan data dan aktivitas terbaru di website BPP Routa.</p>
+    </div>
+    <div class="welcome-actions">
+        <a href="{{ route('admin.activities.create') }}" class="btn btn-accent">Tambah Kegiatan</a>
+        <a href="{{ route('admin.posts.create') }}" class="btn btn-outline-light">Tulis Berita</a>
+    </div>
+</section>
+
 <div class="row g-3 mb-4">
     @foreach ($stats as $s)
         <div class="col-6 col-md-4 col-xl-3">
@@ -10,6 +27,7 @@
 
                 <div class="stat-num">{{ number_format($s['value'], 0, ',', '.') }}</div>
                 <div class="stat-label">{{ $s['label'] }}</div>
+                <span class="stat-go">Kelola</span>
             </a>
         </div>
     @endforeach
@@ -18,7 +36,7 @@
 <div class="row g-3">
     <div class="col-lg-8">
         <div class="card-box">
-            <div class="d-flex justify-content-between align-items-center mb-3">
+            <div class="card-head">
                 <h2 class="h6 fw-bold mb-0">Kegiatan Terbaru</h2>
                 <a href="{{ route('admin.activities.create') }}" class="btn btn-green btn-sm">Tambah Kegiatan</a>
             </div>
@@ -31,7 +49,7 @@
                         <tbody>
                         @foreach ($latest as $a)
                             <tr>
-                                <td><a href="{{ route('admin.activities.edit', $a) }}" class="fw-semibold text-decoration-none">{{ \Illuminate\Support\Str::limit($a->title, 48) }}</a></td>
+                                <td><a href="{{ route('admin.activities.edit', $a) }}" class="fw-semibold text-decoration-none">{{ \Illuminate\Support\Str::limit($a->title, 80) }}</a></td>
                                 <td>{{ $a->category?->name ?? '-' }}</td>
                                 <td class="text-nowrap">{{ $a->activity_date?->translatedFormat('d M Y') ?? '-' }}</td>
                                 <td><x-status-badge :status="$a->status" /></td>

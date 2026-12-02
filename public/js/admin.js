@@ -37,4 +37,16 @@
             });
         });
     });
+
+    // Tabel jadi kartu di layar kecil: ambil label kolom dari thead
+    document.querySelectorAll('.admin-content table').forEach(function (table) {
+        const heads = Array.from(table.querySelectorAll('thead th')).map(th => th.textContent.trim());
+        table.classList.add('table-stack');
+        table.querySelectorAll('tbody tr').forEach(function (tr) {
+            Array.from(tr.children).forEach(function (td, i) {
+                if (heads[i]) td.setAttribute('data-label', heads[i]);
+                if (td.classList.contains('fw-semibold')) td.classList.add('cell-title');
+            });
+        });
+    });
 })();

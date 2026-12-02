@@ -1,6 +1,7 @@
 @extends('admin.layouts.app')
 
 @section('title', $village->exists ? 'Edit Desa' : 'Tambah Desa')
+@section('subtitle', 'Lengkapi nama dan keterangan singkat desa.')
 
 @section('content')
 <form method="POST" enctype="multipart/form-data" class="card-box"

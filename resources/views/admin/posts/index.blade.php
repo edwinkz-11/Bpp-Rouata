@@ -1,6 +1,7 @@
 @extends('admin.layouts.app')
 
 @section('title', 'Berita BPP')
+@section('subtitle', 'Berita yang ditulis dan diterbitkan oleh BPP.')
 
 @section('content')
 <div class="card-box">

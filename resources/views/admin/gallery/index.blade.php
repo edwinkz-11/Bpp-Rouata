@@ -1,6 +1,7 @@
 @extends('admin.layouts.app')
 
 @section('title', 'Galeri Dokumentasi')
+@section('subtitle', 'Unggah foto sekaligus dan rapikan keterangannya.')
 
 @section('content')
 <div class="card-box mb-3">
@@ -40,17 +41,17 @@
     @else
         <div class="row g-3">
             @foreach ($photos as $p)
-                <div class="col-sm-6 col-lg-4 col-xxl-3">
+                <div class="col-sm-6 col-lg-4">
                     <div class="photo-card">
                         <img src="{{ $p->url }}" alt="" loading="lazy">
                         <div class="p-2">
-                            <div class="small text-muted mb-1 text-truncate">{{ $p->activity?->title }}</div>
+                            <div class="photo-meta text-truncate" title="{{ $p->activity?->title }}">{{ $p->activity?->title }}</div>
                             <form method="POST" action="{{ route('admin.gallery.update', $p) }}" class="input-group input-group-sm">
                                 @csrf @method('PATCH')
                                 <input aria-label="Keterangan foto" type="text" name="caption" value="{{ $p->caption }}" maxlength="255" class="form-control" placeholder="Keterangan foto">
-                                <button class="btn btn-outline-green" title="Simpan keterangan"></button>
+                                <button class="btn btn-outline-green">Simpan</button>
                             </form>
-                            <form method="POST" action="{{ route('admin.gallery.destroy', $p) }}" data-confirm="Hapus foto ini?" class="mt-1">@csrf @method('DELETE')<button class="btn btn-sm btn-link text-danger p-0">Hapus foto</button></form>
+                            <form method="POST" action="{{ route('admin.gallery.destroy', $p) }}" data-confirm="Hapus foto ini?" class="mt-1">@csrf @method('DELETE')<button class="btn btn-sm btn-link text-danger p-0 photo-del">Hapus foto</button></form>
                         </div>
                     </div>
                 </div>

@@ -1,6 +1,7 @@
 @extends('admin.layouts.app')
 
 @section('title', 'Dokumen dan PPID')
+@section('subtitle', 'Dokumen unduhan dan bahan layanan informasi publik.')
 
 @section('content')
 <div class="card-box">

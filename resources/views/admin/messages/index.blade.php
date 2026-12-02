@@ -1,6 +1,7 @@
 @extends('admin.layouts.app')
 
 @section('title', 'Pesan Masuk')
+@section('subtitle', 'Pesan dan pengaduan dari formulir kontak.')
 
 @section('content')
 <div class="card-box">

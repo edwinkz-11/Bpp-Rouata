@@ -45,7 +45,7 @@ class AdminSmokeTest extends TestCase
     {
         ContactMessage::create(['name' => 'Ani', 'email' => 'ani@example.com', 'type' => 'saran', 'subject' => 'S', 'message' => 'Isi saran yang cukup panjang.', 'status' => 'new']);
 
-        $this->actingAs($this->editor())->get(route('admin.dashboard'))->assertSee('Pesan Masuk')->assertSee('text-bg-warning');
+        $this->actingAs($this->editor())->get(route('admin.dashboard'))->assertSee('Pesan Masuk')->assertSee('side-badge');
     }
 
     public function test_pengaturan_ppid_tersimpan_dan_tampil_di_halaman_ppid(): void

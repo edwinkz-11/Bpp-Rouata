@@ -1,6 +1,7 @@
 @extends('admin.layouts.app')
 
 @section('title', 'Manajemen Pengguna')
+@section('subtitle', 'Akun petugas yang dapat masuk ke dashboard.')
 
 @section('content')
 <div class="card-box">

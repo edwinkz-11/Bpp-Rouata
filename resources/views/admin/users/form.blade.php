@@ -1,6 +1,7 @@
 @extends('admin.layouts.app')
 
 @section('title', $user->exists ? 'Edit Pengguna' : 'Tambah Pengguna')
+@section('subtitle', 'Atur peran Admin atau Editor.')
 
 @section('content')
 <form method="POST" class="card-box" action="{{ $user->exists ? route('admin.users.update', $user) : route('admin.users.store') }}" autocomplete="off">

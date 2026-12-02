@@ -2,6 +2,7 @@
 
 @php $isBpp = $type === 'bpp'; @endphp
 @section('title', $isBpp ? 'Profil BPP' : 'Profil Kecamatan')
+@section('subtitle', 'Isi profil agar halaman publik tidak menampilkan catatan kosong.')
 
 @section('content')
 <form method="POST" action="{{ route('admin.profile.update', $type) }}" enctype="multipart/form-data" class="card-box">

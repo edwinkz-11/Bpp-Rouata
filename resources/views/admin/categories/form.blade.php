@@ -1,6 +1,7 @@
 @extends('admin.layouts.app')
 
 @section('title', $category->exists ? 'Edit Kategori' : 'Tambah Kategori')
+@section('subtitle', 'Nama kategori tampil pada filter di halaman kegiatan.')
 
 @section('content')
 <form method="POST" class="card-box" action="{{ $category->exists ? route('admin.categories.update', $category) : route('admin.categories.store') }}">

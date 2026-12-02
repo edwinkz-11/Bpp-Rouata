@@ -1,6 +1,7 @@
 @extends('admin.layouts.app')
 
 @section('title', 'Data Jalur')
+@section('subtitle', 'Jalur akses yang dipetakan petugas.')
 
 @section('content')
 <div class="card-box">

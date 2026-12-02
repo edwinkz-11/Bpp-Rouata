@@ -1,6 +1,7 @@
 @extends('admin.layouts.app')
 
 @section('title', $document->exists ? 'Edit Dokumen' : 'Tambah Dokumen')
+@section('subtitle', 'Unggah berkas dan atur kategori serta tahun.')
 
 @section('content')
 <form method="POST" enctype="multipart/form-data" class="card-box" action="{{ $document->exists ? route('admin.documents.update', $document) : route('admin.documents.store') }}">
