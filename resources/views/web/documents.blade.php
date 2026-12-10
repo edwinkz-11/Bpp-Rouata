@@ -43,7 +43,7 @@
             <div class="list-group shadow-soft">
                 @foreach ($documents as $d)
                     <div class="list-group-item d-flex flex-wrap align-items-center gap-3 py-3">
-                        <span class="doc-tag">PDF</span>
+                        <span class="doc-tag">{{ strtoupper($d->file_ext) }}</span>
                         <div class="flex-grow-1">
                             <div class="fw-semibold">{{ $d->title }}</div>
                             <div class="small text-muted">

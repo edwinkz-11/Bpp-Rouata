@@ -15,7 +15,7 @@
             <x-field name="activity_id" type="select" label="Masukkan ke kegiatan" :options="$activities" :value="request('activity')" :required="true" col="6" />
             <x-field name="caption" label="Keterangan (opsional, sama untuk semua)" col="6" />
             <div class="col-12">
-                <input type="file" name="photos[]" multiple required accept="image/jpeg,image/png,image/webp" class="form-control @if ($errors->has('photos') || $errors->has('photos.*')) is-invalid @endif" data-multi-preview="#multi-preview">
+                <input type="file" name="photos[]" multiple aria-label="Pilih foto" required accept="image/jpeg,image/png,image/webp" class="form-control @if ($errors->has('photos') || $errors->has('photos.*')) is-invalid @endif" data-multi-preview="#multi-preview">
                 @foreach ($errors->get('photos.*') as $msgs)@foreach ($msgs as $m)<div class="invalid-feedback d-block">{{ $m }}</div>@endforeach @endforeach
                 @error('photos')<div class="invalid-feedback d-block">{{ $message }}</div>@enderror
                 <div class="form-text">JPG, JPEG, PNG, atau WEBP. Maks 4 MB per foto, 30 foto sekali unggah.</div>
@@ -51,7 +51,9 @@
                                 <input aria-label="Keterangan foto" type="text" name="caption" value="{{ $p->caption }}" maxlength="255" class="form-control" placeholder="Keterangan foto">
                                 <button class="btn btn-outline-green">Simpan</button>
                             </form>
+                            @can('delete-photo', $p)
                             <form method="POST" action="{{ route('admin.gallery.destroy', $p) }}" data-confirm="Hapus foto ini?" class="mt-1">@csrf @method('DELETE')<button class="btn btn-sm btn-link text-danger p-0 photo-del">Hapus foto</button></form>
+                            @endcan
                         </div>
                     </div>
                 </div>

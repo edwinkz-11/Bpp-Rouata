@@ -63,4 +63,5 @@ Buka di Google Maps
 </section>
 
 @include('partials.struktur')
+@include('partials.video-tim')
 @endsection

@@ -24,9 +24,11 @@
                     <td class="small text-nowrap">{{ $p->published_at?->translatedFormat('d M Y H:i') ?? '-' }}</td>
                     <td><x-status-badge :status="$p->status" /></td>
                     <td class="text-end text-nowrap">
-                        @if ($p->status === 'published')<a href="{{ route('posts.show', $p->slug) }}" target="_blank" class="btn btn-sm btn-outline-secondary" aria-label="Lihat {{ $p->title }}"></a>@endif
+                        @if ($p->status === 'published')<a href="{{ route('posts.show', $p->slug) }}" target="_blank" class="btn btn-sm btn-outline-secondary" aria-label="Lihat {{ $p->title }}">Lihat</a>@endif
                         <a href="{{ route('admin.posts.edit', $p) }}" class="btn btn-sm btn-outline-green" aria-label="Ubah {{ $p->title }}">Ubah</a>
+                        @can('delete-record', $p)
                         <form method="POST" action="{{ route('admin.posts.destroy', $p) }}" class="d-inline" data-confirm="Hapus berita {{ $p->title }}?">@csrf @method('DELETE')<button class="btn btn-sm btn-outline-danger" aria-label="Hapus {{ $p->title }}">Hapus</button></form>
+                        @endcan
                     </td>
                 </tr>
             @empty

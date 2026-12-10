@@ -27,7 +27,9 @@
                     <td>@if ($d->is_published)<span class="badge text-bg-success">Tampil</span>@else<span class="badge text-bg-secondary">Disembunyikan</span>@endif</td>
                     <td class="text-end text-nowrap">
                         <a href="{{ route('admin.documents.edit', $d) }}" class="btn btn-sm btn-outline-green" aria-label="Ubah {{ $d->title }}">Ubah</a>
+                        @can('delete-record', $d)
                         <form method="POST" action="{{ route('admin.documents.destroy', $d) }}" class="d-inline" data-confirm="Hapus dokumen {{ $d->title }}? File juga ikut terhapus.">@csrf @method('DELETE')<button class="btn btn-sm btn-outline-danger" aria-label="Hapus {{ $d->title }}">Hapus</button></form>
+                        @endcan
                     </td>
                 </tr>
             @empty

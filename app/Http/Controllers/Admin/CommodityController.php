@@ -9,6 +9,7 @@ use App\Models\Village;
 use App\Services\ImageService;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Gate;
 use Illuminate\View\View;
 
 class CommodityController extends Controller
@@ -35,6 +36,7 @@ class CommodityController extends Controller
     public function store(CommodityRequest $request): RedirectResponse
     {
         $data = $request->safe()->except('image');
+        $data['created_by'] = $request->user()->id;
 
         if ($file = $request->file('image')) {
             $data['image'] = $this->images->store($file, 'komoditas');
@@ -62,6 +64,7 @@ class CommodityController extends Controller
 
     public function destroy(Commodity $commodity): RedirectResponse
     {
+        Gate::authorize('delete-record', $commodity);
         $commodity->delete();
 
         return redirect()->route('admin.commodities.index')->with('success', 'Komoditas dihapus.');

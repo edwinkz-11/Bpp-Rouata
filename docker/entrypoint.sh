@@ -1,18 +1,14 @@
 #!/usr/bin/env bash
-# Dijalankan di dalam container: membuat proyek Laravel pada run pertama, lalu menyalakan server.
+# Dijalankan di dalam container: menyalin proyek, memasang dependensi, lalu menyalakan server.
 set -euo pipefail
 cd /var/www
 
-if [ ! -f app/artisan ] && [ ! -f artisan ]; then
-  composer create-project laravel/laravel /tmp/laravel --prefer-dist --no-interaction
-  cp -a /tmp/laravel/. /var/www/
-  rm -rf /tmp/laravel
-fi
-
-# Tempel kode BPP Routa (di-mount ke /kode)
-for d in app database lang public resources routes; do
-  mkdir -p "/var/www/$d"; cp -R "/kode/$d/." "/var/www/$d/"
-done
+# Salin seluruh proyek (di-mount ke /kode), kecuali hasil pasang dan data lokal.
+tar -C /kode --exclude=./vendor --exclude=./node_modules --exclude=./.env --exclude=./.git \
+    --exclude=./storage/app --exclude=./storage/logs --exclude=./public/storage \
+    --exclude=./database/database.sqlite --exclude='./bootstrap/cache/*.php' -cf - . | tar -C /var/www -xf -
+mkdir -p storage/app/public storage/app/private storage/logs storage/framework/{cache/data,sessions,views}
+composer install --no-interaction --prefer-dist
 
 cat > .env <<EOF
 APP_NAME="BPP Routa"

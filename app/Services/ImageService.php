@@ -14,7 +14,13 @@ class ImageService
     public const DISK = 'public';
 
     /** Aturan validasi standar untuk satu file foto (JPG, JPEG, PNG, WEBP, maks 4 MB). */
-    public const RULES = ['nullable', 'image', 'mimes:jpg,jpeg,png,webp', 'max:4096'];
+    public const RULES = ['nullable', 'image', 'mimes:jpg,jpeg,png,webp', 'max:4096', self::MAX_DIMENSIONS];
+
+    /** Batas resolusi: file kecil pun bisa memakan ratusan MB memori saat didekode. */
+    public const MAX_DIMENSIONS = 'dimensions:max_width=8500,max_height=8500';
+
+    /** Memori minimal (MB) untuk mengolah foto sebesar MAX_DIMENSIONS. */
+    private const MEMORY_MB = 512;
 
     /** Sisi terpanjang maksimal (piksel) dan kualitas WebP hasil optimasi. */
     public const MAX_SIDE = 1600;
@@ -42,6 +48,8 @@ class ImageService
         if (! function_exists('imagewebp') || ! function_exists('imagecreatefromstring')) {
             return null;
         }
+
+        $this->ensureMemory();
 
         $raw = @file_get_contents($file->getRealPath());
         $image = $raw === false ? false : @imagecreatefromstring($raw);
@@ -79,6 +87,16 @@ class ImageService
         Storage::disk(self::DISK)->put($path, $binary);
 
         return $path;
+    }
+
+    /** GD di Windows memakai memori PHP (4 byte per piksel), jadi bawaan 128 MB tidak cukup untuk foto HP. */
+    private function ensureMemory(): void
+    {
+        $limit = ini_parse_quantity((string) ini_get('memory_limit'));
+
+        if ($limit > 0 && $limit < self::MEMORY_MB * 1024 * 1024) {
+            ini_set('memory_limit', self::MEMORY_MB . 'M');
+        }
     }
 
     /** Putar gambar JPEG sesuai orientasi EXIF supaya hasil WebP (tanpa EXIF) tidak miring. */

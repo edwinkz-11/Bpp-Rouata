@@ -10,7 +10,7 @@
         <form method="GET" action="{{ route('activities.index') }}" class="filter-bar mb-4">
             <div class="input-group">
                 <span class="input-group-text bg-white"></span>
-                <input type="search" name="q" value="{{ $search }}" class="form-control" placeholder="Cari kegiatan, lokasi, atau kata kunci…">
+                <input type="search" name="q" aria-label="Cari kegiatan" value="{{ $search }}" class="form-control" placeholder="Cari kegiatan, lokasi, atau kata kunci…">
                 @if ($activeCategory)<input type="hidden" name="kategori" value="{{ $activeCategory }}">@endif
                 <button class="btn btn-green">Cari</button>
             </div>

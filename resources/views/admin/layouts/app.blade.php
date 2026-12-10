@@ -12,7 +12,7 @@
     @stack('styles')
     <link href="{{ asset('css/admin.css') }}" rel="stylesheet">
 </head>
-<body>
+<body data-max-files="{{ (int) ini_get('max_file_uploads') }}" data-max-file="{{ ini_parse_quantity((string) ini_get('upload_max_filesize')) }}" data-max-post="{{ ini_parse_quantity((string) ini_get('post_max_size')) }}">
 @php
     $unread = \App\Models\ContactMessage::unreadCount();
     $groups = [
@@ -100,7 +100,7 @@
             @if (session('error'))
                 <div class="alert alert-danger alert-dismissible fade show" role="alert">{{ session('error') }}<button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Tutup"></button></div>
             @endif
-            @if ($errors->any() && ! $errors->has('email'))
+            @if ($errors->any())
                 <div class="alert alert-danger" role="alert"><strong>Data belum bisa disimpan.</strong> Periksa isian yang bertanda merah di bawah.</div>
             @endif
 

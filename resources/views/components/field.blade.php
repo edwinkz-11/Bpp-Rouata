@@ -4,6 +4,7 @@
 ])
 @php
     $current = old($name, $value);
+    $current = is_array($current) ? $value : $current;
     $invalid = $errors->has($name) ? ' is-invalid' : '';
 @endphp
 <div class="col-md-{{ $col }}">

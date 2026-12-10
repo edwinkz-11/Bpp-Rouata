@@ -23,12 +23,28 @@
                 @foreach ($commodities as $c)
                     <div class="col-sm-6 col-lg-4">
                         <div class="card commodity-card h-100">
-                            <img src="{{ $c->image_url }}" class="card-img-top" alt="{{ $c->name }}" loading="lazy">
+                            <div class="card-img-wrap overflow-hidden">
+                                <img src="{{ $c->image_url }}" class="card-img-top" alt="{{ $c->name }}" loading="lazy">
+                            </div>
                             <div class="card-body d-flex flex-column">
                                 <span class="badge badge-soft align-self-start mb-2">{{ $c->category }}</span>
                                 <h2 class="h5 fw-bold">{{ $c->name }}</h2>
                                 <p class="small text-muted">{{ $c->description ? \Illuminate\Support\Str::limit($c->description, 130) : 'Deskripsi belum diisi.' }}</p>
-                                <div class="small text-muted mb-3">{{ $c->location_text ?: 'Lokasi pengembangan belum diisi' }}</div>
+                                @if ($c->location_text)
+                                    <div class="small text-muted mb-3">{{ $c->location_text }}</div>
+                                @endif
+                                @if ($photos[$c->id]->isNotEmpty())
+                                    <div class="small fw-semibold mb-2">Dokumentasi lapangan ({{ $photos[$c->id]->count() }} foto)</div>
+                                    <div class="row g-2 mb-3 field-strip">
+                                        @foreach ($photos[$c->id] as $photo)
+                                            <div class="col-4 {{ $loop->index > 2 ? 'd-none' : '' }}">
+                                                <a href="{{ $photo['url'] }}" class="gallery-item d-block" data-lightbox="komoditas-{{ $c->id }}" data-caption="{{ $photo['caption'] }}">
+                                                    <img src="{{ $photo['url'] }}" alt="{{ $photo['caption'] }}" loading="lazy">
+                                                </a>
+                                            </div>
+                                        @endforeach
+                                    </div>
+                                @endif
                                 <button type="button" class="btn btn-outline-green btn-sm mt-auto" data-bs-toggle="modal" data-bs-target="#commodityModal"
                                         data-name="{{ $c->name }}" data-category="{{ $c->category }}" data-image="{{ $c->image_url }}"
                                         data-description="{{ $c->description }}" data-location="{{ $c->location_text }}" data-extra="{{ $c->extra_info }}">
@@ -39,6 +55,7 @@
                     </div>
                 @endforeach
             </div>
+            @include('partials.kredit-foto')
         @endif
     </div>
 </section>

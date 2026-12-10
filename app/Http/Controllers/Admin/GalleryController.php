@@ -9,6 +9,7 @@ use App\Models\ActivityPhoto;
 use App\Services\ImageService;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Gate;
 use Illuminate\View\View;
 
 /** Kelola Galeri: unggah banyak foto, ubah keterangan, hapus, dikelompokkan per kegiatan. */
@@ -20,7 +21,7 @@ class GalleryController extends Controller
 
     public function index(Request $request): View
     {
-        $photos = ActivityPhoto::with('activity:id,title')
+        $photos = ActivityPhoto::with('activity:id,title,created_by')
             ->when($request->filled('activity'), fn ($q) => $q->where('activity_id', $request->integer('activity')))
             ->latest('id')->paginate(24)->withQueryString();
 
@@ -38,6 +39,7 @@ class GalleryController extends Controller
             $activity->photos()->create([
                 'image_path' => $this->images->store($file, 'galeri'),
                 'caption' => $request->input('caption'),
+                'created_by' => $request->user()->id,
             ]);
         }
 
@@ -55,6 +57,7 @@ class GalleryController extends Controller
 
     public function destroy(ActivityPhoto $photo): RedirectResponse
     {
+        Gate::authorize('delete-photo', $photo);
         $photo->delete();
 
         return back()->with('success', 'Foto dihapus.');

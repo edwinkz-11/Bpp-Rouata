@@ -246,3 +246,6 @@ form .row.g-3 { --bs-gutter-y: 1.15rem; }
   .table-stack td:first-child img.thumb { width: 72px; height: 54px; }
 }
 .login-shell { width: 100%; max-width: none; margin: 0; }
+
+/* Teks panjang tanpa spasi (nama kolom di log, alamat email) tidak melebarkan layar ponsel. */
+.admin-content table td { overflow-wrap: anywhere; }
