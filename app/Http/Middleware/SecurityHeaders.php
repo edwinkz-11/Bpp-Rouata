@@ -17,7 +17,9 @@ class SecurityHeaders
         $headers->set('X-Content-Type-Options', 'nosniff');
         $headers->set('X-Frame-Options', 'SAMEORIGIN');
         $headers->set('Referrer-Policy', 'strict-origin-when-cross-origin');
-        $headers->set('Permissions-Policy', 'camera=(), microphone=(), geolocation=(), payment=()');
+        // Panel admin memakai GPS perangkat untuk menandai lokasi dan jalur; halaman publik tidak.
+        $geolocation = $request->is('admin', 'admin/*') ? '(self)' : '()';
+        $headers->set('Permissions-Policy', "camera=(), microphone=(), geolocation={$geolocation}, payment=()");
 
         // Halaman panel admin: jangan disimpan di cache dan jangan diindeks mesin pencari.
         if ($request->is('admin', 'admin/*')) {

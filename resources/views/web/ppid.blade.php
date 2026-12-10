@@ -27,7 +27,7 @@
                         <div class="list-group shadow-soft mb-2">
                             @foreach ($documents as $d)
                                 <a href="{{ route('documents.download', $d) }}" class="list-group-item list-group-item-action d-flex align-items-center gap-3">
-                                    <span class="doc-tag">PDF</span>
+                                    <span class="doc-tag">{{ strtoupper($d->file_ext) }}</span>
                                     <span class="flex-grow-1">
                                         <span class="fw-semibold d-block">{{ $d->title }}</span>
                                         <small class="text-muted">{{ $d->year ?: 'Tanpa tahun' }} &middot; {{ strtoupper($d->file_ext) }}, {{ $d->size_label }}</small>

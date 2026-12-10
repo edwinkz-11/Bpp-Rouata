@@ -13,7 +13,7 @@ class ActivityPhoto extends Model
 
     public array $imageColumns = ['image_path'];
 
-    protected $fillable = ['activity_id', 'image_path', 'caption'];
+    protected $fillable = ['activity_id', 'created_by', 'image_path', 'caption'];
 
     public function activity(): BelongsTo
     {

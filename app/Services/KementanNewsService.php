@@ -34,21 +34,21 @@ class KementanNewsService
             return [];
         }
 
-        $items = Cache::remember('kementan_news', now()->addMinutes(config('kementan.cache_minutes')), function () {
+        $items = Cache::get('kementan_news');
+
+        if ($items === null) {
             $fresh = $this->fetch();
 
             if ($fresh) {
                 Cache::forever('kementan_news_last', $fresh);
-
-                return $fresh;
             }
 
-            return Cache::get('kementan_news_last', []);
-        });
+            $items = $fresh ?: Cache::get('kementan_news_last', []);
 
-        // Jangan simpan hasil kosong lama-lama: coba lagi di permintaan berikutnya.
-        if (! $items) {
-            Cache::forget('kementan_news');
+            // Saat sumber gagal, coba lagi setelah 10 menit saja. Tanpa jeda ini setiap
+            // pengunjung ikut menunggu timeout situs sumber.
+            $minutes = $fresh ? config('kementan.cache_minutes') : 10;
+            Cache::put('kementan_news', $items, now()->addMinutes($minutes));
         }
 
         return array_slice($items, 0, $limit);

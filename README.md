@@ -109,7 +109,7 @@ Tidak ada pendaftaran publik. Akun baru dibuat oleh Admin lewat menu Manajemen P
 php artisan test
 ```
 
-Suite berisi 103 tes yang mencakup halaman publik, autentikasi, keamanan admin, unggahan gambar, pencarian, SEO, serta struktur tampilan beranda dan dashboard admin. Tes yang sama berjalan otomatis di GitHub Actions.
+Suite berisi 112 tes yang mencakup halaman publik, autentikasi, keamanan admin, unggahan gambar, pencarian, SEO, serta struktur tampilan beranda dan dashboard admin. Tes yang sama berjalan otomatis di GitHub Actions.
 
 ## Struktur folder
 

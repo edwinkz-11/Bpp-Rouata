@@ -11,7 +11,7 @@
         <x-field name="email" type="email" label="Email" :value="$user->email" :required="true" col="6" />
         <x-field name="role" type="select" label="Peran" :options="\App\Models\User::ROLES" :value="$user->role" :required="true" col="6" />
         <div class="col-md-6"></div>
-        <x-field name="password" type="password" :label="$user->exists ? 'Kata sandi baru (kosongkan jika tidak diganti)' : 'Kata sandi'" :required="! $user->exists" col="6" help="Minimal 8 karakter." />
+        <x-field name="password" type="password" :label="$user->exists ? 'Kata sandi baru (kosongkan jika tidak diganti)' : 'Kata sandi'" :required="! $user->exists" col="6" help="Minimal 10 karakter, berisi huruf besar, huruf kecil, dan angka." />
         <div class="col-md-6">
             <label for="f-password_confirmation" class="form-label fw-semibold">Ulangi kata sandi</label>
             <input type="password" id="f-password_confirmation" name="password_confirmation" class="form-control" autocomplete="new-password">

@@ -11,7 +11,7 @@ if [ -z "$TARGET" ] || [ ! -f "$TARGET/artisan" ]; then
   exit 1
 fi
 
-for dir in app config database lang public resources routes; do
+for dir in app bootstrap config database lang public resources routes; do
   mkdir -p "$TARGET/$dir"
   cp -R "$HERE/$dir/." "$TARGET/$dir/"
 done

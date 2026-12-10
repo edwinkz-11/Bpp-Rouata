@@ -24,7 +24,7 @@ class Commodity extends Model
     public array $imageColumns = ['image'];
 
     protected $fillable = [
-        'village_id', 'name', 'category', 'description', 'location_note', 'extra_info', 'image', 'status',
+        'village_id', 'created_by', 'name', 'category', 'description', 'location_note', 'extra_info', 'image', 'status',
     ];
 
     public function village(): BelongsTo

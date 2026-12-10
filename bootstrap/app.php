@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Middleware\DropArrayQueryParams;
 use App\Http\Middleware\SecurityHeaders;
 use App\Http\Middleware\TrackPageView;
 use Illuminate\Foundation\Application;
@@ -13,7 +14,7 @@ return Application::configure(basePath: dirname(__DIR__))
         health: '/up',
     )
     ->withMiddleware(function (Middleware $middleware) {
-        $middleware->web(append: [SecurityHeaders::class, TrackPageView::class]);
+        $middleware->web(append: [DropArrayQueryParams::class, SecurityHeaders::class, TrackPageView::class]);
 
         // Di belakang reverse proxy (Nginx, Cloudflare, load balancer) IP asli pengunjung ada di header X-Forwarded-For.
         // Isi TRUSTED_PROXIES di .env (mis. "*" atau daftar IP) agar rate limiting dan log memakai IP yang benar.

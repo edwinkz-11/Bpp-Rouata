@@ -2,6 +2,7 @@
 
 namespace App\Providers;
 
+use App\Models\ActivityPhoto;
 use App\Models\Profile;
 use App\Models\Setting;
 use App\Models\User;
@@ -42,6 +43,13 @@ class AppServiceProvider extends ServiceProvider
         Gate::define('delete-record', function (User $user, $model) {
             return $user->isAdmin()
                 || (isset($model->created_by) && (int) $model->created_by === (int) $user->id);
+        });
+
+        // Foto: boleh dihapus pengunggahnya, pembuat kegiatannya, atau Admin.
+        Gate::define('delete-photo', function (User $user, ActivityPhoto $photo) {
+            return $user->isAdmin()
+                || (int) $photo->created_by === (int) $user->id
+                || (int) $photo->activity?->created_by === (int) $user->id;
         });
 
         // Data bersama ($bpp, $site) untuk halaman publik & admin.

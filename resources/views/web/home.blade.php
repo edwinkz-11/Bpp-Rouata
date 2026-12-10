@@ -125,9 +125,7 @@
                 </a>
             @endforeach
             </div>
-            @if ($commodities->contains(fn ($c) => $c->image))
-                <p class="small text-muted mt-3 mb-0">Sebagian foto adalah foto ilustrasi (Wikimedia Commons) dan akan diganti foto lapangan Routa.</p>
-            @endif
+            @include('partials.kredit-foto')
         @endif
     </div>
 </section>

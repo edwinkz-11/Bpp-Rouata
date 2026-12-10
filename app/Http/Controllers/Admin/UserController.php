@@ -6,6 +6,7 @@ use App\Http\Controllers\Controller;
 use App\Http\Requests\UserRequest;
 use App\Models\User;
 use Illuminate\Http\RedirectResponse;
+use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\View\View;
 
@@ -51,6 +52,11 @@ class UserController extends Controller
         }
 
         $user->update($data);
+
+        // Mengganti sandi sendiri dari menu ini tidak boleh mengeluarkan sesi yang sedang dipakai.
+        if ($user->is($request->user())) {
+            Auth::setUser($user);
+        }
 
         return redirect()->route('admin.users.index')->with('success', 'Pengguna diperbarui.');
     }

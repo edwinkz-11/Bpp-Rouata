@@ -32,7 +32,7 @@ MYSQL=(mysql -h "$DB_HOST" -u "$DB_USER")
 
 echo ">> 1/6 Membuat proyek Laravel di ./$APP_DIR"
 if [ ! -f "$APP_DIR/artisan" ]; then
-  composer create-project laravel/laravel "$APP_DIR" --prefer-dist --no-interaction
+  composer create-project "laravel/laravel:^12.0" "$APP_DIR" --prefer-dist --no-interaction
 fi
 
 echo ">> 2/6 Menempelkan kode BPP Routa"

@@ -38,7 +38,8 @@ class DocumentController extends Controller
         abort_unless($document->is_published, 404);
         abort_unless(Storage::disk(Document::DISK)->exists($document->file_path), 404);
 
-        $document->increment('downloads');
+        // Tanpa event model: unduhan bukan "perubahan data" yang perlu masuk log aktivitas.
+        $document->incrementQuietly('downloads');
 
         return Storage::disk(Document::DISK)->download($document->file_path, $document->download_name);
     }

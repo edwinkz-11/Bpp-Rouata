@@ -20,7 +20,7 @@
 
         <div class="col-12">
             <label class="form-label fw-semibold">Tambah Foto Dokumentasi (boleh banyak)</label>
-            <input type="file" name="photos[]" multiple accept="image/jpeg,image/png,image/webp" class="form-control @if ($errors->has('photos') || $errors->has('photos.*')) is-invalid @endif" data-multi-preview="#multi-preview">
+            <input type="file" name="photos[]" multiple aria-label="Foto dokumentasi" accept="image/jpeg,image/png,image/webp" class="form-control @if ($errors->has('photos') || $errors->has('photos.*')) is-invalid @endif" data-multi-preview="#multi-preview">
             @foreach ($errors->get('photos.*') as $msgs)@foreach ($msgs as $m)<div class="invalid-feedback d-block">{{ $m }}</div>@endforeach @endforeach
             @error('photos')<div class="invalid-feedback d-block">{{ $message }}</div>@enderror
             <div class="form-text">Maksimal 20 foto sekaligus, 4 MB per foto. Keterangan tiap foto bisa diubah di menu Galeri Dokumentasi.</div>
@@ -32,7 +32,7 @@
                 <label class="form-label fw-semibold">Foto dokumentasi saat ini <span class="text-muted fw-normal">(centang untuk menghapus)</span></label>
                 <div class="preview-grid">
                     @foreach ($activity->photos as $p)
-                        <label class="photo-check"><img src="{{ $p->url }}" alt=""><input type="checkbox" name="remove_photos[]" value="{{ $p->id }}"><span>Hapus</span></label>
+                        <label class="photo-check"><img src="{{ $p->url }}" alt="">@can('delete-photo', $p)<input type="checkbox" name="remove_photos[]" value="{{ $p->id }}"><span>Hapus</span>@endcan</label>
                     @endforeach
                 </div>
             </div>

@@ -33,16 +33,18 @@ class MapRouteRequest extends FormRequest
         }
 
         if (($data['type'] ?? null) === 'FeatureCollection') {
-            $data = $data['features'][0] ?? null;
+            $data = is_array($data['features'] ?? null) ? ($data['features'][0] ?? null) : null;
         }
         if (is_array($data) && ($data['type'] ?? null) === 'Feature') {
             $data = $data['geometry'] ?? null;
         }
         if (is_array($data) && ($data['type'] ?? null) === 'LineString') {
-            return array_map(fn ($p) => [$p[1] ?? null, $p[0] ?? null], $data['coordinates'] ?? []);
+            return is_array($data['coordinates'] ?? null)
+                ? array_map(fn ($p) => is_array($p) ? [$p[1] ?? null, $p[0] ?? null] : $p, $data['coordinates'])
+                : null;
         }
 
-        return array_is_list($data) ? $data : null;
+        return is_array($data) && array_is_list($data) ? $data : null;
     }
 
     public function rules(): array

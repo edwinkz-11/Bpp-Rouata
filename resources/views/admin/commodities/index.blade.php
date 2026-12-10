@@ -24,7 +24,9 @@
                     <td><x-status-badge :status="$c->status" /></td>
                     <td class="text-end text-nowrap">
                         <a href="{{ route('admin.commodities.edit', $c) }}" class="btn btn-sm btn-outline-green">Ubah</a>
+                        @can('delete-record', $c)
                         <form method="POST" action="{{ route('admin.commodities.destroy', $c) }}" class="d-inline" data-confirm="Hapus komoditas {{ $c->name }}?">@csrf @method('DELETE')<button class="btn btn-sm btn-outline-danger">Hapus</button></form>
+                        @endcan
                     </td>
                 </tr>
             @empty

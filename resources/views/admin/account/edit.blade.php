@@ -11,7 +11,7 @@
         <x-field name="email" type="email" label="Email" :value="$user->email" :required="true" col="6" />
         <div class="col-12"><hr class="my-1"><div class="small text-muted">Ganti kata sandi (kosongkan jika tidak ingin mengganti)</div></div>
         <x-field name="current_password" type="password" label="Kata sandi saat ini" />
-        <x-field name="password" type="password" label="Kata sandi baru" col="6" help="Minimal 8 karakter." />
+        <x-field name="password" type="password" label="Kata sandi baru" col="6" help="Minimal 10 karakter, berisi huruf besar, huruf kecil, dan angka." />
         <div class="col-md-6">
             <label for="f-password_confirmation" class="form-label fw-semibold">Ulangi kata sandi baru</label>
             <input type="password" id="f-password_confirmation" name="password_confirmation" class="form-control" autocomplete="new-password">

@@ -13,6 +13,19 @@ class ContactRequest extends FormRequest
         return true;
     }
 
+    /** Isian berbentuk array hanya datang dari kiriman yang dimanipulasi dan membuat formulir error 500. */
+    protected function prepareForValidation(): void
+    {
+        $kosong = array_map(
+            fn () => '',
+            array_filter($this->only(['name', 'email', 'phone', 'type', 'subject', 'message', 'website']), 'is_array')
+        );
+
+        $this->merge($kosong);
+        // Isian lama yang dikembalikan ke formulir diambil dari request asli, bukan salinan ini.
+        request()->merge($kosong);
+    }
+
     public function rules(): array
     {
         return [

@@ -16,7 +16,7 @@
     const ref = [];
     (cfg.others || []).forEach(o => {
         L.circleMarker([o.lat, o.lng], { radius: 6, color: '#475569', weight: 1, fillColor: '#94A3B8', fillOpacity: .7 })
-            .bindTooltip(o.name).addTo(map);
+            .bindTooltip(String(o.name).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')).addTo(map);
         ref.push([o.lat, o.lng]);
     });
 

@@ -64,7 +64,12 @@ class ActivityController extends Controller
     {
         $data = $request->safe()->except(['cover_image', 'photos', 'remove_photos']);
 
-        if ($data['title'] !== $activity->title) {
+        // Periksa hak hapus foto sebelum ada perubahan apa pun.
+        $removals = $activity->photos()->whereIn('id', $request->input('remove_photos', []))->get();
+        $removals->each(fn ($photo) => Gate::authorize('delete-photo', $photo));
+
+        // Alamat (slug) kegiatan yang sudah terbit tidak berubah agar tautan lama tidak mati.
+        if ($activity->status !== 'published' && $data['title'] !== $activity->title) {
             $data['slug'] = Activity::makeSlug($data['title'], $activity->id);
         }
 
@@ -72,8 +77,7 @@ class ActivityController extends Controller
         $activity->update($data);
 
         // Hapus foto dokumentasi yang dicentang (hanya milik kegiatan ini).
-        $activity->photos()->whereIn('id', $request->input('remove_photos', []))->get()
-            ->each(fn ($photo) => $photo->delete());
+        $removals->each(fn ($photo) => $photo->delete());
 
         $this->addPhotos($activity, $request->file('photos', []));
 
@@ -91,7 +95,10 @@ class ActivityController extends Controller
     private function addPhotos(Activity $activity, array $files): void
     {
         foreach ($files as $file) {
-            $activity->photos()->create(['image_path' => $this->images->store($file, 'galeri')]);
+            $activity->photos()->create([
+                'image_path' => $this->images->store($file, 'galeri'),
+                'created_by' => auth()->id(),
+            ]);
         }
     }
 
