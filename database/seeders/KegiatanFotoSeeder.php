@@ -9,7 +9,7 @@ use Illuminate\Database\Seeder;
 use Illuminate\Support\Facades\Storage;
 
 /**
- * Memasukkan 21 foto dokumentasi BPP Routa sebagai kegiatan (album) di Galeri.
+ * Memasukkan 26 foto dokumentasi BPP Routa sebagai kegiatan (album) di Galeri.
  * Judul/tanggal hanya dari teks yang tertera di foto (watermark Timemark/geotag).
  * Idempoten: album yang sudah ada (slug sama) dilewati.
  * Album yang lokasinya belum pasti dibuat berstatus DRAFT (tidak tampil publik).
@@ -92,6 +92,27 @@ class KegiatanFotoSeeder extends Seeder
                     11 => 'Kunjungan lahan cabai',
                     12 => 'Kegiatan di lahan terbuka (9 Mei 2026)',
                     9 => 'Pembibitan (polybag) di area persemaian',
+                ],
+            ],
+            [
+                'title' => 'Dokumentasi Penumpukan Karung di Lokasi Kegiatan',
+                'cat' => 'Kegiatan Lainnya', 'village' => null, 'date' => null,
+                'location' => 'Kec. Routa, Kab. Konawe',
+                'desc' => 'Dokumentasi tumpukan karung di bawah bangunan panggung bersama warga dan petugas. Lengkapi keterangan kegiatan lewat menu admin.',
+                'status' => 'published',
+                'photos' => [22 => 'Penumpukan karung di lokasi kegiatan'],
+            ],
+            [
+                'title' => 'Penyaluran Bibit Lada, Poktan Sambanggowala',
+                'cat' => 'Kunjungan Lapangan', 'village' => 'Walandawe', 'date' => '2026-12-11',
+                'location' => 'Poktan Sambanggowala, Walandawe, Kec. Routa, Kab. Konawe',
+                'desc' => 'Dokumentasi penyaluran bibit lada di Poktan Sambanggowala, Walandawe, Kecamatan Routa (11 Desember 2026).',
+                'status' => 'published',
+                'photos' => [
+                    25 => 'Penyaluran bibit lada di Poktan Sambanggowala (11 Des 2026)',
+                    23 => 'Bongkar muat bibit lada dari truk',
+                    24 => 'Penataan bibit lada di lokasi penyaluran',
+                    26 => 'Bibit lada siap disalurkan, Poktan Sambanggowala (11 Des 2026)',
                 ],
             ],
             // --- DRAFT: cek dulu sebelum diterbitkan lewat admin ---

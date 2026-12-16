@@ -6,6 +6,8 @@ use Carbon\Carbon;
 use DOMDocument;
 use DOMElement;
 use DOMXPath;
+use Illuminate\Http\Client\Pool;
+use Illuminate\Http\Client\Response;
 use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Facades\Log;
@@ -37,7 +39,7 @@ class KementanNewsService
         $items = Cache::get('kementan_news');
 
         if ($items === null) {
-            $fresh = $this->fetch();
+            $fresh = $this->withDates($this->fetch());
 
             if ($fresh) {
                 Cache::forever('kementan_news_last', $fresh);
@@ -77,6 +79,75 @@ class KementanNewsService
         return [];
     }
 
+    /**
+     * Halaman daftar berita tidak memuat tanggal terbit. Tanggal diambil dari halaman
+     * detail masing-masing berita (paralel), lalu disimpan per id agar cukup diambil sekali.
+     */
+    private function withDates(array $items): array
+    {
+        $missing = [];
+
+        foreach ($items as $i => $item) {
+            if ($item['date']) {
+                continue;
+            }
+
+            if ($cached = Cache::get('kementan_news_date_'.$item['id'])) {
+                $items[$i]['date'] = Carbon::parse($cached);
+            } else {
+                $missing[$i] = $item;
+            }
+        }
+
+        $missing = array_slice($missing, 0, 10, true);
+
+        if (! $missing) {
+            return $items;
+        }
+
+        try {
+            $responses = Http::pool(fn (Pool $pool) => array_map(
+                fn (array $item) => $pool->as((string) $item['id'])
+                    ->timeout(config('kementan.timeout'))
+                    ->withUserAgent('Mozilla/5.0 (compatible; BPP-Routa-Website/1.0)')
+                    ->get($item['url']),
+                array_values($missing)
+            ));
+        } catch (\Throwable $e) {
+            Log::warning('Tanggal berita Kementan gagal diambil: '.$e->getMessage());
+
+            return $items;
+        }
+
+        foreach ($missing as $i => $item) {
+            $res = $responses[(string) $item['id']] ?? null;
+
+            if (! $res instanceof Response || ! $res->successful()) {
+                continue;
+            }
+
+            if ($date = $this->parsePublishedDate($res->body())) {
+                $items[$i]['date'] = $date;
+                Cache::put('kementan_news_date_'.$item['id'], $date->toDateString(), now()->addDays(60));
+            }
+        }
+
+        return $items;
+    }
+
+    /** Waktu terbit di halaman detail ditulis "2026-12-14 15:38:28". */
+    public function parsePublishedDate(string $html): ?Carbon
+    {
+        $text = strip_tags($html);
+
+        if (! preg_match('/(?<!\d)(20\d{2})-(\d{2})-(\d{2})\s+\d{2}:\d{2}:\d{2}(?!\d)/', $text, $m)
+            || ! checkdate((int) $m[2], (int) $m[3], (int) $m[1])) {
+            return null;
+        }
+
+        return Carbon::create((int) $m[1], (int) $m[2], (int) $m[3]);
+    }
+
     public function parse(string $html): array
     {
         $prev = libxml_use_internal_errors(true);
@@ -106,8 +177,6 @@ class KementanNewsService
                 continue;
             }
 
-            $date ??= $this->dateNear($a);
-
             if (! isset($items[$id]) || mb_strlen($title) > mb_strlen($items[$id]['title'])) {
                 $items[$id] = [
                     'id' => $id,
@@ -122,28 +191,6 @@ class KementanNewsService
         krsort($items); // id lebih besar = lebih baru
 
         return array_values($items);
-    }
-
-    private function dateNear(DOMElement $a): ?Carbon
-    {
-        $node = $a->parentNode;
-
-        for ($i = 0; $i < 3 && $node instanceof DOMElement; $i++, $node = $node->parentNode) {
-            $ids = [];
-            foreach ((new DOMXPath($node->ownerDocument))->query('.//a[contains(@href,"/news/view/")]', $node) as $l) {
-                if (preg_match('#/news/view/(\d+)#', $l->getAttribute('href'), $mm)) {
-                    $ids[$mm[1]] = true;
-                }
-            }
-            if (count($ids) > 1) {
-                break; // wadah terlalu besar: berisi banyak berita
-            }
-            if ($d = $this->findDate($node->textContent)) {
-                return $d;
-            }
-        }
-
-        return null;
     }
 
     private function dateRegex(): string

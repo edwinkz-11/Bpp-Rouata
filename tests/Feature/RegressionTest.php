@@ -94,6 +94,29 @@ class RegressionTest extends TestCase
         Http::assertSentCount(count(config('kementan.news_sources')));
     }
 
+    public function test_tanggal_berita_kementan_diambil_dari_halaman_detail(): void
+    {
+        config(['kementan.news_enabled' => true]);
+        $daftar = '';
+        foreach ([8407, 8406, 8405] as $id) {
+            $daftar .= '<div><h5><a href="https://pertanian.go.id/news/view/'.$id.'">Judul berita pertanian nomor '.$id.'</a></h5>'
+                .'Ringkasan yang menyebut tanggal lain, 3 Januari 2020.</div>';
+        }
+        Http::fake([
+            '*/news/all/2' => Http::response($daftar),
+            '*/news/view/8407' => Http::response('<div>2026-12-14 15:38:28 M. Digi</div>'),
+            '*/news/view/8406' => Http::response('<div>2026-12-13 09:00:00</div>'),
+            '*/news/view/8405' => Http::response('', 500),
+        ]);
+
+        $items = app(KementanNewsService::class)->latest();
+
+        $this->assertSame([8407, 8406, 8405], array_column($items, 'id'));
+        $this->assertSame('2026-12-14', $items[0]['date']?->toDateString());
+        $this->assertSame('2026-12-13', $items[1]['date']?->toDateString());
+        $this->assertNull($items[2]['date']);
+    }
+
     public function test_pengolahan_foto_menaikkan_batas_memori_yang_terlalu_kecil(): void
     {
         \Illuminate\Support\Facades\Storage::fake('public');
