@@ -117,6 +117,17 @@ class RegressionTest extends TestCase
         $this->assertNull($items[2]['date']);
     }
 
+    public function test_halaman_peta_menampilkan_rute_satelit_dan_waktu_tempuh(): void
+    {
+        $res = $this->get('/peta-wilayah')->assertOk()->assertSee('id="rute-map"', false);
+        $rute = json_decode(file_get_contents(public_path('data/rute-routa.json')), true);
+
+        foreach (config('routa.origins') as $o) {
+            $res->assertSee($o['name'])->assertSee($o['motor'])->assertSee($o['mobil']);
+            $this->assertNotEmpty($rute[$o['key']] ?? []);
+        }
+    }
+
     public function test_pengolahan_foto_menaikkan_batas_memori_yang_terlalu_kecil(): void
     {
         \Illuminate\Support\Facades\Storage::fake('public');

@@ -16,4 +16,5 @@
 @push('scripts')
     <script src="{{ asset('vendor/leaflet/leaflet.js') }}"></script>
     <script src="{{ asset('js/public-map.js') }}"></script>
+    <script src="{{ asset('js/rute-peta.js') }}"></script>
 @endpush

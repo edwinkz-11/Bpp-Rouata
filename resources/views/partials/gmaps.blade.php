@@ -20,7 +20,7 @@
         </div>
         <div class="d-flex flex-wrap gap-2 mt-3 align-items-center">
             <a class="btn btn-green" href="{{ $open }}" target="_blank" rel="noopener">Buka di Google Maps</a>
-            <span class="small text-muted">Rute di Google Maps dihitung otomatis dan bisa berbeda dari skema di bawah; kondisi jalan Routa sering tidak terekam.</span>
+            <span class="small text-muted">Rute di Google Maps dihitung otomatis dan bisa berbeda dari peta rute di bawah; kondisi jalan Routa sering tidak terekam.</span>
         </div>
     </div>
 </section>

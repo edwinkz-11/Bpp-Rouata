@@ -10,10 +10,11 @@ class SiteContentSeeder extends Seeder
 {
     public function run(): void
     {
-        // Hanya nama & slogan dari brief. Alamat, telepon, email, sejarah, dll. diisi admin.
+        // Hanya nama & slogan dari brief. Telepon, email, sejarah, dll. diisi admin.
         Profile::firstOrCreate(['type' => 'bpp'], [
             'name' => 'BPP Routa',
             'institution_name' => 'Balai Penyuluhan Pertanian Kecamatan Routa',
+            'address' => 'Jl. Poros Trans Sulawesi',
         ]);
 
         Profile::firstOrCreate(['type' => 'kecamatan'], [
