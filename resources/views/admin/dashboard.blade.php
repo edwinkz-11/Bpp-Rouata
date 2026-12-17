@@ -49,7 +49,7 @@
                         <tbody>
                         @foreach ($latest as $a)
                             <tr>
-                                <td><a href="{{ route('admin.activities.edit', $a) }}" class="fw-semibold text-decoration-none">{{ \Illuminate\Support\Str::limit($a->title, 80) }}</a></td>
+                                <td>@can('update-record', $a)<a href="{{ route('admin.activities.edit', $a) }}" class="fw-semibold text-decoration-none">{{ \Illuminate\Support\Str::limit($a->title, 80) }}</a>@else<span class="fw-semibold">{{ \Illuminate\Support\Str::limit($a->title, 80) }}</span>@endcan</td>
                                 <td>{{ $a->category?->name ?? '-' }}</td>
                                 <td class="text-nowrap">{{ $a->activity_date?->translatedFormat('d M Y') ?? '-' }}</td>
                                 <td><x-status-badge :status="$a->status" /></td>

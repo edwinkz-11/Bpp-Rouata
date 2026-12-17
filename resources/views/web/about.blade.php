@@ -43,11 +43,10 @@
                 <div class="info-card contact-card">
                     <h3 class="h4 fw-bold mb-3">Kontak dan Alamat</h3>
                     <ul class="contact-list">
-                        <li><span class="ico"></span><span>{{ $bpp->address ?: 'Alamat kantor belum diisi' }}</span></li>
-                        <li><span class="ico"></span><span>{{ $bpp->phone ?: 'Nomor telepon belum diisi' }}</span></li>
-                        <li><span class="ico"></span><span>{{ $bpp->email ?: 'Email belum diisi' }}</span></li>
+                        <li><b>Alamat</b><span>{{ $bpp->address ?: 'Alamat kantor belum diisi' }}</span></li>
+                        @include('partials.kontak-telepon')
                         @if (! empty($site['instagram_url']))
-                            <li><span class="ico"></span><a href="{{ $site['instagram_url'] }}" target="_blank" rel="noopener">Instagram BPP Routa</a></li>
+                            <li><b>Instagram</b><a href="{{ $site['instagram_url'] }}" target="_blank" rel="noopener">Instagram BPP Routa</a></li>
                         @endif
                     </ul>
                     <div class="contact-map">

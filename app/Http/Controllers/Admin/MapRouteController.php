@@ -44,11 +44,15 @@ class MapRouteController extends Controller
 
     public function edit(MapRoute $mapRoute): View
     {
+        Gate::authorize('update-record', $mapRoute);
+
         return view('admin.routes.form', $this->formData($mapRoute));
     }
 
     public function update(MapRouteRequest $request, MapRoute $mapRoute): RedirectResponse
     {
+        Gate::authorize('update-record', $mapRoute);
+
         $mapRoute->update($this->payload($request));
 
         return redirect()->route('admin.routes.index')->with('success', 'Jalur diperbarui.');

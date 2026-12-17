@@ -18,7 +18,6 @@ Route::middleware('throttle:public')->group(function () {
     Route::get('/kegiatan/{activity:slug}', [Web\ActivityController::class, 'show'])->name('activities.show');
     Route::get('/potensi-pertanian', [Web\CommodityController::class, 'index'])->name('commodities.index');
     Route::get('/peta-wilayah', [Web\MapController::class, 'index'])->name('map');
-    Route::get('/peta-wilayah/data', [Web\MapController::class, 'data'])->name('map.data');
     Route::get('/galeri', [Web\GalleryController::class, 'index'])->name('gallery');
     Route::get('/berita', [Web\NewsController::class, 'index'])->name('news');
     Route::get('/berita/{post:slug}', [Web\PostController::class, 'show'])->name('posts.show');
@@ -84,9 +83,6 @@ Route::prefix('admin')->name('admin.')->group(function () {
 
         Route::get('akun', [Admin\AccountController::class, 'edit'])->name('account.edit');
         Route::put('akun', [Admin\AccountController::class, 'update'])->name('account.update');
-
-
-
 
         // Hanya Admin
         Route::middleware(EnsureRole::class . ':admin')->group(function () {

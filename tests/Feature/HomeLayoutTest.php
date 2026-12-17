@@ -19,7 +19,7 @@ class HomeLayoutTest extends TestCase
             ->assertSee('Layanan Utama')
             ->assertSee('Kegiatan Terbaru')
             ->assertSee('id="ikhtisar"', false)
-            ->assertSee('Desa terdata');
+            ->assertSee('Desa dan kelurahan');
     }
 
     public function test_beranda_tanpa_ikon_dekoratif_bootstrap_icons(): void

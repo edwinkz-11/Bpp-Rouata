@@ -2,10 +2,6 @@
 
 @section('title', 'Beranda')
 
-@push('styles')
-    <link rel="stylesheet" href="{{ asset('vendor/leaflet/leaflet.css') }}">
-@endpush
-
 @push('head')
 <script type="application/ld+json">{!! json_encode(array_filter([
     '@@context' => 'https://schema.org',
@@ -54,7 +50,7 @@
                     <div class="expertise-item"><span class="expertise-no">01</span><strong>Penyuluhan Pertanian</strong><span class="t">Pendampingan teknis budidaya bagi petani di seluruh desa.</span></div>
                     <div class="expertise-item"><span class="expertise-no">02</span><strong>Kelompok Tani</strong><span class="t">Pembinaan kelembagaan dan penguatan kelompok tani.</span></div>
                     <div class="expertise-item"><span class="expertise-no">03</span><strong>Informasi Pertanian</strong><span class="t">Berita, dokumen, dan data potensi komoditas wilayah.</span></div>
-                    <div class="expertise-item"><span class="expertise-no">04</span><strong>Pemetaan Wilayah</strong><span class="t">Peta desa, lahan, dan jalur akses Kecamatan Routa.</span></div>
+                    <div class="expertise-item"><span class="expertise-no">04</span><strong>Peta dan Rute</strong><span class="t">Lokasi Kecamatan Routa dan rute perjalanan dari kota terdekat.</span></div>
                 </div>
             </article>
 
@@ -81,12 +77,12 @@
             <div class="col-lg-6">
                 <h2 class="overview-title">Sekilas Tentang {{ $district->name }}</h2>
                 @if ($district->description)
-                    <p class="text-muted">{{ \Illuminate\Support\Str::limit($district->description, 420) }}</p>
+                    <p class="text-muted">{{ \Illuminate\Support\Str::limit(\Illuminate\Support\Str::before($district->description, "\n\nSumber:"), 420) }}</p>
                 @else
                     <p class="placeholder-note">Perkenalan singkat Kecamatan Routa belum diisi. Petugas dapat mengisinya di Dashboard Admin, menu Profil Kecamatan.</p>
                 @endif
                 <div class="stat-row">
-                    <div class="stat"><b>{{ $stats['desa'] }}</b><small>Desa terdata</small></div>
+                    <div class="stat"><b>{{ $stats['desa'] }}</b><small>Desa dan kelurahan</small></div>
                     <div class="stat"><b>{{ $stats['kegiatan'] }}</b><small>Kegiatan terdokumentasi</small></div>
                     <div class="stat"><b>{{ $stats['penyuluh'] }}</b><small>Petugas penyuluh</small></div>
                 </div>
@@ -137,21 +133,18 @@
         <h2 class="section-title">Peta Wilayah Kecamatan Routa</h2>
         <div class="row g-0 map-preview shadow-soft">
             <div class="col-lg-8">
-                <div id="map" class="map-box map-mini" data-config='@json($mapConfig)'></div>
+                <iframe class="map-mini" src="https://www.google.com/maps?q={{ urlencode(config('routa.maps_query')) }}&output=embed&hl=id" title="Kecamatan Routa di Google Maps" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
             </div>
             <div class="col-lg-4 map-side">
                 <h3 class="h5 fw-bold">Informasi Peta</h3>
-                <p class="text-muted small">Peta ini menampilkan lokasi kantor BPP, desa, kelompok tani, dan lahan pertanian yang sudah dipetakan petugas.</p>
-                @unless ($hasLocations)
-                    <p class="placeholder-note small">Belum ada titik lokasi yang diterbitkan. Titik ditambahkan bertahap oleh petugas.</p>
-                @endunless
-                <a href="{{ route('map') }}" class="btn btn-green mt-auto">Lihat Peta Lengkap</a>
+                <p class="text-muted small">Lihat letak Kecamatan Routa, rute dari Unaaha, Kendari, Kolaka, dan Asera, serta perkiraan waktu tempuhnya.</p>
+                <a href="{{ route('map') }}" class="btn btn-green mt-auto">Lihat Peta dan Rute</a>
             </div>
         </div>
     </div>
 </section>
 
-{{-- F. GALERI --}}
+{{-- F. BERITA --}}
 @if ($posts->isNotEmpty())
 <section class="section" id="berita-bpp">
     <div class="container">
@@ -173,6 +166,7 @@
 
 @include('partials.kementan-news', ['news' => $news, 'compact' => true])
 
+{{-- G. GALERI --}}
 <section class="section pt-0">
     <div class="container">
         <div class="d-flex justify-content-between align-items-end mb-4 flex-wrap gap-2">
@@ -200,8 +194,3 @@
 </section>
 
 @endsection
-
-@push('scripts')
-    <script src="{{ asset('vendor/leaflet/leaflet.js') }}"></script>
-    <script src="{{ asset('js/public-map.js') }}"></script>
-@endpush

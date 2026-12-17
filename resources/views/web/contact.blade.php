@@ -69,9 +69,8 @@
                 <div class="info-card mb-3">
                     <h2 class="h5 fw-bold mb-3">Kontak Kantor</h2>
                     <ul class="list-unstyled mb-0 footer-contact text-muted">
-                        <li><span>{{ $bpp->address ?: 'Alamat belum diisi' }}</span></li>
-                        <li><span>{{ $bpp->phone ?: 'Telepon belum diisi' }}</span></li>
-                        <li><span>{{ $bpp->email ?: 'Email belum diisi' }}</span></li>
+                        <li><b class="kontak-k">Alamat</b><span>{{ $bpp->address ?: 'Alamat belum diisi' }}</span></li>
+                        @include('partials.kontak-telepon', ['class' => 'kontak-k'])
                     </ul>
                 </div>
                 <div class="info-card">

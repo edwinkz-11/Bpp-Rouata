@@ -1,7 +1,7 @@
 @extends('admin.layouts.app')
 
 @section('title', 'Data Jalur')
-@section('subtitle', 'Jalur akses yang dipetakan petugas.')
+@section('subtitle', 'Arsip internal petugas. Data ini tidak ditampilkan di website publik.')
 
 @section('content')
 <div class="card-box">
@@ -25,7 +25,9 @@
                     <td><x-status-badge :status="$r->verification_status" /></td>
                     <td>{!! $r->is_published ? '<span class="badge text-bg-success">Tampil</span>' : '<span class="badge text-bg-secondary">Disembunyikan</span>' !!}</td>
                     <td class="text-end text-nowrap">
+                        @can('update-record', $r)
                         <a href="{{ route('admin.routes.edit', $r) }}" class="btn btn-sm btn-outline-green">Ubah</a>
+                        @endcan
                         @can('delete-record', $r)
                         <form method="POST" action="{{ route('admin.routes.destroy', $r) }}" class="d-inline" data-confirm="Hapus jalur {{ $r->name }}?">@csrf @method('DELETE')<button class="btn btn-sm btn-outline-danger">Hapus</button></form>
                         @endcan

@@ -52,6 +52,19 @@ class Profile extends Model
         return static::forType(self::TYPE_DISTRICT);
     }
 
+    public function getPhoneUrlAttribute(): ?string
+    {
+        return $this->phone ? 'tel:'.preg_replace('/[^0-9+]/', '', $this->phone) : null;
+    }
+
+    /** Tautan WhatsApp hanya untuk nomor seluler Indonesia (08..., 8..., atau 62 8...). */
+    public function getWhatsappUrlAttribute(): ?string
+    {
+        $digits = preg_replace('/^(?:62|0)+/', '', preg_replace('/\D/', '', (string) $this->phone));
+
+        return str_starts_with($digits, '8') ? 'https://wa.me/62'.$digits : null;
+    }
+
     public function getLogoUrlAttribute(): string
     {
         return ImageService::url($this->logo, 'images/logo-kementan.png');

@@ -6,7 +6,7 @@ Panduan singkat untuk petugas BPP yang mengelola website lewat panel `/admin`.
 - Buka `/admin`, masuk dengan email dan kata sandi dari admin.
 - Setelah login pertama, ganti kata sandi di menu **Akun Saya**. Gunakan kata sandi unik, minimal 8 karakter, jangan dibagi ke orang lain.
 - Login dikunci sementara setelah 5 kali salah. Tunggu beberapa saat lalu coba lagi.
-- Peran **Admin** bisa mengelola pengguna dan melihat Log Aktivitas. Peran **Editor** mengelola konten, dan hanya boleh menghapus data buatannya sendiri.
+- Peran **Admin** bisa mengelola pengguna dan melihat Log Aktivitas. Peran **Editor** mengelola konten, dan hanya boleh mengubah atau menghapus data buatannya sendiri. Data awal yang belum punya pemilik boleh diubah Editor.
 
 ## Menulis berita BPP
 1. Menu **Berita BPP**, klik **Tulis Berita**.
@@ -27,7 +27,7 @@ Foto yang diunggah otomatis diperkecil (maks. 1600 px) dan diubah ke WebP. Data 
 ## Pesan masuk dan pengaduan
 - Pesan dari formulir `/kontak` muncul di menu **Pesan Masuk**. Angka kuning di menu adalah jumlah pesan yang belum dibaca.
 - Membuka pesan otomatis mengubah statusnya menjadi **Dibaca**. Ubah menjadi **Selesai ditindaklanjuti** setelah dibalas.
-- Balas lewat email atau telepon yang dicantumkan pengirim. Website belum mengirim email otomatis.
+- Balas lewat email atau telepon yang dicantumkan pengirim. Jika pengaturan `MAIL_*` di server sudah diisi, petugas menerima email pemberitahuan ke alamat di Profil BPP (atau `CONTACT_NOTIFY_EMAIL`). Isi pesan tetap hanya bisa dibaca di dashboard.
 - Hanya Admin yang dapat menghapus pesan.
 
 ## Log Aktivitas (khusus Admin)
@@ -42,6 +42,12 @@ Dashboard menampilkan kunjungan hari ini, 7 hari, 30 hari, total, dan halaman te
 - Untuk MySQL, program `mysqldump` harus terpasang di server.
 - **Salin folder backup ke tempat lain** (flashdisk, drive kantor, penyimpanan awan). Backup yang hanya ada di server yang sama tidak menolong saat server rusak.
 - Dokumen yang diunggah ada di `storage/app/private/dokumen` dan foto di `storage/app/public`. Keduanya ikut dibackup bila Anda menyalin folder `storage/app`.
+
+- Foto dan dokumen dicadangkan ke zip setiap Minggu pukul 03.00, atau manual dengan `php artisan backup:database --files`. Empat zip terbaru dipertahankan.
+- Isi `BACKUP_COPY_PATH` di `.env` agar setiap hasil backup otomatis disalin ke folder di disk lain.
+
+## Peta wilayah
+Menu **Peta Wilayah** dan **Data Jalur** sekarang menjadi arsip internal. Titik dan jalur di sana tidak tampil di website publik.
 
 ## Kebijakan Privasi
 Naskah di `/kebijakan-privasi` adalah draf awal. Pimpinan atau bagian hukum instansi sebaiknya meninjau dan menyesuaikannya sebelum situs dipakai resmi.

@@ -48,7 +48,7 @@
                             @foreach ($villages as $v)
                                 <li class="list-group-item px-0">
                                     <strong>{{ $v->name }}</strong>
-                                    @if ($v->description)<div class="small text-muted">{{ \Illuminate\Support\Str::limit($v->description, 90) }}</div>@endif
+                                    @if ($v->description)<div class="small text-muted">{{ $v->description }}</div>@endif
                                 </li>
                             @endforeach
                         </ul>

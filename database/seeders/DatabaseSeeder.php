@@ -5,9 +5,9 @@ namespace Database\Seeders;
 use Illuminate\Database\Seeder;
 
 /**
- * Seeder hanya mengisi data dasar yang pasti benar (akun admin, kategori kegiatan,
- * nama BPP, tautan Instagram). TIDAK ada data fiktif: desa, komoditas, lokasi dan
- * jalur diisi petugas lewat dashboard admin.
+ * Mengisi akun admin dan konten awal. Data wilayah berasal dari sumber yang dicatat di
+ * RoutaContentSeeder. Visi, misi, dan profil BPP adalah draf yang perlu disahkan instansi.
+ * Semua seeder hanya mengisi yang masih kosong.
  */
 class DatabaseSeeder extends Seeder
 {
@@ -18,6 +18,7 @@ class DatabaseSeeder extends Seeder
             ActivityCategorySeeder::class,
             SiteContentSeeder::class,
             WorkerSeeder::class,
+            KontenRoutaSeeder::class, // sebelum kegiatan, karena album kegiatan merujuk ke data desa
             KegiatanFotoSeeder::class,
         ]);
     }

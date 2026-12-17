@@ -5,6 +5,12 @@ return [
     // (atau koordinat "lat,lng") setelah dipastikan, mis. ROUTA_MAPS_QUERY="BPP Routa, Konawe".
     'maps_query' => env('ROUTA_MAPS_QUERY', 'Kecamatan Routa, Kabupaten Konawe, Sulawesi Tenggara'),
 
+    // Penerima notifikasi pesan masuk. Kosong = memakai email di Profil BPP.
+    'notify_email' => env('CONTACT_NOTIFY_EMAIL'),
+
+    // Folder kedua untuk salinan cadangan, sebaiknya di disk atau penyimpanan lain.
+    'backup_copy_path' => env('BACKUP_COPY_PATH'),
+
     // Titik asal menuju Routa. Dipakai peta satelit, tabel waktu tempuh, dan Google Maps.
     // "key" harus sama dengan kunci di public/data/rute-routa.json.
     // "km" adalah perkiraan jarak jalan dari OSRM (data OpenStreetMap). Waktu tempuh dari BPP Routa.
@@ -16,6 +22,6 @@ return [
         ['key' => 'kolaka', 'name' => 'Kolaka', 'note' => 'Kota pesisir barat Sulawesi Tenggara', 'query' => 'Kolaka, Sulawesi Tenggara',
             'km' => 293, 'motor' => '9-10 jam', 'mobil' => '8-9 jam'],
         ['key' => 'asera', 'name' => 'Asera', 'note' => 'Kabupaten Konawe Utara', 'query' => 'Asera, Konawe Utara, Sulawesi Tenggara',
-            'km' => 119, 'motor' => '11-12 jam', 'mobil' => '10-11 jam'],
+            'km' => 119, 'motor' => '4 jam', 'mobil' => '4 jam'],
     ],
 ];

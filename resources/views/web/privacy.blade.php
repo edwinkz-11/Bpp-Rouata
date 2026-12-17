@@ -22,7 +22,7 @@
             <p>Data pesan dipakai untuk menindaklanjuti pertanyaan, saran, pengaduan, atau permohonan informasi Anda. Data tidak dijual, tidak dibagikan untuk keperluan komersial, dan tidak dipakai untuk tujuan lain tanpa persetujuan Anda, kecuali diwajibkan oleh peraturan perundang-undangan.</p>
 
             <h2 class="h5 fw-bold mt-4">4. Layanan pihak ketiga</h2>
-            <p>Beberapa halaman menampilkan peta dari Google Maps dan OpenStreetMap, serta daftar berita dari situs Kementerian Pertanian. Saat Anda membuka bagian tersebut, peramban Anda terhubung ke layanan itu dan tunduk pada kebijakan privasi masing-masing. Huruf, ikon, dan skrip tampilan website ini dihosting sendiri, bukan dari CDN pihak ketiga.</p>
+            <p>Beberapa halaman menampilkan peta dari Google Maps dan citra satelit Esri, serta daftar berita dari situs Kementerian Pertanian. Saat Anda membuka bagian tersebut, peramban Anda terhubung ke layanan itu dan tunduk pada kebijakan privasi masing-masing. Huruf, ikon, dan skrip tampilan website ini dihosting sendiri, bukan dari CDN pihak ketiga.</p>
 
             <h2 class="h5 fw-bold mt-4">5. Penyimpanan dan keamanan</h2>
             <p>Pesan disimpan di server instansi dan hanya dapat dibuka oleh petugas yang berwenang. Pesan yang sudah selesai ditindaklanjuti dapat dihapus petugas atas permintaan Anda.</p>

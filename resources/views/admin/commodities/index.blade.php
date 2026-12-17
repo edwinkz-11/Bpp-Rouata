@@ -23,7 +23,9 @@
                     <td class="fw-semibold">{{ $c->name }}</td><td>{{ $c->category }}</td><td class="small">{{ $c->location_text ?: '-' }}</td>
                     <td><x-status-badge :status="$c->status" /></td>
                     <td class="text-end text-nowrap">
+                        @can('update-record', $c)
                         <a href="{{ route('admin.commodities.edit', $c) }}" class="btn btn-sm btn-outline-green">Ubah</a>
+                        @endcan
                         @can('delete-record', $c)
                         <form method="POST" action="{{ route('admin.commodities.destroy', $c) }}" class="d-inline" data-confirm="Hapus komoditas {{ $c->name }}?">@csrf @method('DELETE')<button class="btn btn-sm btn-outline-danger">Hapus</button></form>
                         @endcan

@@ -33,7 +33,7 @@ a:hover { color: var(--g-dark); }
 .brand-title { color: #fff; font-size: 1.05rem; }
 .brand-sub { color: #BBF7D0; font-size: .72rem; white-space: nowrap; }
 .navbar .nav-link { color: #e6efdd; font-weight: 500; font-size: .9rem; padding: .55rem .7rem !important; border-radius: 10px; }
-@media (min-width: 1400px) {
+@media (min-width: 1200px) {
   .navbar .nav-link { white-space: nowrap; }
   .navbar-collapse { align-items: center; }
   .navbar-nav { align-items: center; }
@@ -115,18 +115,9 @@ a:hover { color: var(--g-dark); }
 
 /* Map */
 .map-preview { border-radius: var(--radius); overflow: hidden; background: #fff; border: 1px solid #e5ebd7; }
-.map-box { width: 100%; background: #e6efdd; z-index: 1; }
-.map-mini { height: 360px; }
-.map-lg { height: 620px; border-radius: var(--radius); border: 1px solid #d6e3c6; }
-.map-legend li { display: flex; align-items: center; gap: .5rem; margin-bottom: .25rem; }
-.map-legend .dot { width: 12px; height: 12px; border-radius: 50%; flex: none; }
-.map-legend .line { width: 24px; border-top: 4px solid #CA8A04; flex: none; }
-.map-legend .line.dash { border-top-style: dashed; }
+.map-mini { display: block; width: 100%; height: 360px; border: 0; }
 .popup-img { width: 100%; border-radius: 6px; margin-bottom: .5rem; }
 .map-side { padding: 1.75rem; display: flex; flex-direction: column; background: var(--g-light); }
-.map-pin { display: grid; place-items: center; width: 34px; height: 34px; border-radius: 50% 50% 50% 0; transform: rotate(-45deg); border: 2px solid #fff; box-shadow: 0 2px 6px rgba(0,0,0,.35); color: #fff; }
-.map-pin i { transform: rotate(45deg); font-size: .9rem; }
-.map-pin.unverified { opacity: .8; border-style: dashed; }
 .legend li { display: flex; align-items: center; gap: .5rem; margin-bottom: .4rem; }
 .legend .dot { width: 14px; height: 14px; border-radius: 50%; display: inline-block; }
 .legend .line { width: 22px; height: 0; border-top: 4px solid #CA8A04; display: inline-block; }
@@ -162,7 +153,6 @@ a:hover { color: var(--g-dark); }
 @media (max-width: 991.98px) {
     .hero { min-height: 460px; }
     .hero-overlay { background: linear-gradient(180deg, rgba(10,46,25,.55), rgba(10,46,25,.8)); }
-    .map-lg { height: 480px; }
     .section { padding: 3rem 0; }
 }
 
@@ -231,6 +221,7 @@ a:hover { color: var(--g-dark); }
 }
 /* Tepat 4 komoditas: tile terakhir melebar agar grid terisi penuh tanpa celah. */
 .potensi-tile:nth-child(4):last-child { grid-column: span 2; grid-row: span 1; }
+.potensi-tile:nth-child(4):nth-last-child(2) { grid-row: span 1; }
 .commodity-card .card-img-top { transition: transform .4s; }
 .commodity-card:hover .card-img-top { transform: scale(1.05); }
 .field-strip img { width: 100%; aspect-ratio: 1; object-fit: cover; }
@@ -246,7 +237,8 @@ a:hover { color: var(--g-dark); }
 .contact-list { list-style: none; padding: 0; margin: 0 0 1.2rem; }
 .contact-list li { display: flex; gap: .9rem; align-items: center; padding: .7rem 0; border-bottom: 1px dashed #e5ebd7; font-size: 1.02rem; }
 .contact-list li:last-child { border-bottom: 0; }
-.contact-list .ico { width: 42px; height: 42px; border-radius: 50%; background: var(--g-light); color: var(--g); display: grid; place-items: center; font-size: 1.15rem; flex: none; }
+.contact-list b { flex: none; width: 6rem; color: var(--navy); font-weight: 600; }
+.contact-list span, .contact-list a { min-width: 0; overflow-wrap: anywhere; }
 .contact-map { border-radius: 14px; overflow: hidden; border: 1px solid #e5ebd7; margin-bottom: 1rem; }
 .contact-map iframe { display: block; width: 100%; height: 260px; border: 0; }
 /* << kontak */
@@ -261,7 +253,7 @@ main:focus { outline: none; }
 /* ---- Pencarian di navbar ---- */
 .nav-search { display: flex; gap: .35rem; align-items: center; }
 .nav-search .form-control { width: 7.5rem; }
-@media (max-width: 1399.98px) { .nav-search .form-control { width: 100%; } }
+@media (max-width: 1199.98px) { .nav-search .form-control { width: 100%; } }
 
 /* ---- Kolom jebakan (honeypot) formulir kontak ---- */
 .hp-field { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
@@ -278,7 +270,7 @@ body { background: var(--paper); }
 .btn-outline-green { color: var(--navy); border-color: var(--navy); }
 .btn-outline-green:hover { background: var(--navy); border-color: var(--navy); }
 .activity-card, .commodity-card, .worker-card, .news-card, .info-card { border-radius: 6px; border-color: #e5ebd7; background: #fff; }
-.gallery-item, .gmap-frame, .map-preview, .map-lg { border-radius: 6px; }
+.gallery-item, .gmap-frame, .map-preview { border-radius: 6px; }
 .section-title, h1, h2, h3, h4, h5 { color: var(--navy); }
 .page-header h1, .hero h1, .hero-title { color: #fff; }
 
@@ -342,6 +334,7 @@ body { background: var(--paper); }
 }
 
 .navbar-toggler-icon { background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3e%3cpath stroke='white' stroke-linecap='round' stroke-miterlimit='10' stroke-width='2' d='M4 7h22M4 15h22M4 23h22'/%3e%3c/svg%3e"); }
+.kontak-k { min-width: 5.2rem; color: var(--navy); font-weight: 600; }
 .fc-k { min-width: 4.5rem; color: #FACC15; font-weight: 500; }
 .site-footer .social-btn { width: auto; height: auto; border-radius: 4px; padding: .35rem .8rem; font-size: .8rem; }
 .lb-nav { font-size: 1.8rem; line-height: 1; }
@@ -354,6 +347,15 @@ body { background: var(--paper); }
   .nav-search .form-control { width: 4.8rem; }
   .brand-sub { display: none; }
   .nav-search .btn, .navbar .btn-accent { font-size: .75rem; padding: .25rem .6rem; }
+}
+
+/* Laptop 1200-1399 px: menu penuh dalam ukuran ringkas. Kontak tetap ada di menu Informasi Publik. */
+@media (min-width: 1200px) and (max-width: 1399.98px) {
+  .site-header .nav-wide { max-width: 100%; }
+  .navbar .nav-link { font-size: .76rem; padding: .45rem .32rem !important; }
+  .nav-search .form-control { width: 4.6rem; }
+  .brand-sub, .navbar .btn-accent { display: none; }
+  .nav-search .btn { font-size: .75rem; padding: .25rem .6rem; }
 }
 
 /* Ponsel: nama instansi dibungkus agar tombol menu tetap sebaris dengan logo. */

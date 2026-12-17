@@ -44,12 +44,37 @@ class BackupCommandTest extends TestCase
         $this->assertNotContains('db-20260102-000000.sqlite', $names->all());
     }
 
+    public function test_cadangan_unggahan_masuk_zip_dan_disalin_ke_folder_kedua(): void
+    {
+        if (! class_exists(\ZipArchive::class)) {
+            $this->markTestSkipped('Ekstensi zip tidak aktif.');
+        }
+
+        $salinan = sys_get_temp_dir().'/bpp-salinan-'.uniqid();
+        File::ensureDirectoryExists($salinan);
+        $contoh = storage_path('app/private/uji-cadangan.txt');
+        File::put($contoh, 'isi');
+        config(['routa.backup_copy_path' => $salinan]);
+
+        try {
+            $this->artisan('backup:database', ['--files' => true])->assertSuccessful();
+
+            $zip = new \ZipArchive;
+            $this->assertTrue($zip->open(File::glob("{$salinan}/files-*.zip")[0]));
+            $this->assertSame('isi', $zip->getFromName('private/uji-cadangan.txt'));
+            $zip->close();
+            $this->assertCount(1, File::glob("{$salinan}/db-*"));
+        } finally {
+            File::delete($contoh);
+            File::deleteDirectory($salinan);
+        }
+    }
+
     public function test_backup_terjadwal_harian(): void
     {
         $events = collect(app(\Illuminate\Console\Scheduling\Schedule::class)->events())
             ->filter(fn ($e) => str_contains($e->command, 'backup:database'));
 
-        $this->assertCount(1, $events);
-        $this->assertSame('0 2 * * *', $events->first()->expression);
+        $this->assertSame(['0 2 * * *', '0 3 * * 0'], $events->pluck('expression')->values()->all());
     }
 }

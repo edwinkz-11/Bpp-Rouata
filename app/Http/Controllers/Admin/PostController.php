@@ -50,11 +50,15 @@ class PostController extends Controller
 
     public function edit(Post $post): View
     {
+        Gate::authorize('update-record', $post);
+
         return view('admin.posts.form', compact('post'));
     }
 
     public function update(PostRequest $request, Post $post): RedirectResponse
     {
+        Gate::authorize('update-record', $post);
+
         $data = $request->safe()->except('cover_image');
 
         // Alamat (slug) sengaja tidak berubah setelah terbit agar tautan lama tidak mati.

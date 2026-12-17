@@ -1,7 +1,7 @@
 @extends('admin.layouts.app')
 
 @section('title', 'Peta Wilayah — Titik Lokasi')
-@section('subtitle', 'Titik lokasi yang tampil di peta publik.')
+@section('subtitle', 'Arsip internal petugas. Data ini tidak ditampilkan di website publik.')
 
 @section('content')
 <div class="card-box">
@@ -27,7 +27,9 @@
                     <td><x-status-badge :status="$l->verification_status" /></td>
                     <td>{!! $l->is_published ? '<span class="badge text-bg-success">Tampil</span>' : '<span class="badge text-bg-secondary">Disembunyikan</span>' !!}</td>
                     <td class="text-end text-nowrap">
+                        @can('update-record', $l)
                         <a href="{{ route('admin.locations.edit', $l) }}" class="btn btn-sm btn-outline-green">Ubah</a>
+                        @endcan
                         @can('delete-record', $l)
                         <form method="POST" action="{{ route('admin.locations.destroy', $l) }}" class="d-inline" data-confirm="Hapus lokasi {{ $l->name }}?">@csrf @method('DELETE')<button class="btn btn-sm btn-outline-danger">Hapus</button></form>
                         @endcan

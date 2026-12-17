@@ -43,11 +43,15 @@ class DocumentController extends Controller
 
     public function edit(Document $document): View
     {
+        Gate::authorize('update-record', $document);
+
         return view('admin.documents.form', compact('document'));
     }
 
     public function update(DocumentRequest $request, Document $document): RedirectResponse
     {
+        Gate::authorize('update-record', $document);
+
         $data = $request->safe()->except('file');
 
         if ($file = $request->file('file')) {

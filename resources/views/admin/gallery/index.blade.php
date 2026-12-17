@@ -46,11 +46,15 @@
                         <img src="{{ $p->url }}" alt="" loading="lazy">
                         <div class="p-2">
                             <div class="photo-meta text-truncate" title="{{ $p->activity?->title }}">{{ $p->activity?->title }}</div>
+                            @can('update-photo', $p)
                             <form method="POST" action="{{ route('admin.gallery.update', $p) }}" class="input-group input-group-sm">
                                 @csrf @method('PATCH')
                                 <input aria-label="Keterangan foto" type="text" name="caption" value="{{ $p->caption }}" maxlength="255" class="form-control" placeholder="Keterangan foto">
                                 <button class="btn btn-outline-green">Simpan</button>
                             </form>
+                            @else
+                            <div class="small text-muted">{{ $p->caption }}</div>
+                            @endcan
                             @can('delete-photo', $p)
                             <form method="POST" action="{{ route('admin.gallery.destroy', $p) }}" data-confirm="Hapus foto ini?" class="mt-1">@csrf @method('DELETE')<button class="btn btn-sm btn-link text-danger p-0 photo-del">Hapus foto</button></form>
                             @endcan

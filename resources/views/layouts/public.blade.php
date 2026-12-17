@@ -47,7 +47,7 @@
 @endphp
 
 <header class="site-header sticky-top">
-    <nav class="navbar navbar-expand-xxl" aria-label="Navigasi utama">
+    <nav class="navbar navbar-expand-xl" aria-label="Navigasi utama">
         <div class="container nav-wide">
             <a class="navbar-brand d-flex align-items-center gap-2" href="{{ route('home') }}">
                 <img src="{{ $bpp->logo_url }}" alt="Logo BPP" width="46" height="46">
@@ -60,7 +60,7 @@
                 <span class="navbar-toggler-icon"></span>
             </button>
             <div class="collapse navbar-collapse justify-content-end" id="mainNav">
-                <ul class="navbar-nav gap-xxl-1 mt-3 mt-xxl-0">
+                <ul class="navbar-nav gap-xl-1 mt-3 mt-xl-0">
                     @foreach ($nav as [$route, $label, $icon, $pattern])
                         <li class="nav-item">
                             <a class="nav-link {{ request()->routeIs($pattern) ? 'active' : '' }}" href="{{ route($route) }}" @if (request()->routeIs($pattern)) aria-current="page" @endif>{{ $label }}</a>
@@ -77,12 +77,12 @@
                         @endif
                     @endforeach
                 </ul>
-                <form class="nav-search ms-xxl-2 mt-3 mt-xxl-0" action="{{ route('search') }}" method="GET" role="search">
+                <form class="nav-search ms-xl-2 mt-3 mt-xl-0" action="{{ route('search') }}" method="GET" role="search">
                     <label for="nav-q" class="visually-hidden">Cari di situs</label>
                     <input id="nav-q" type="search" name="q" value="{{ request()->routeIs('search') ? request('q') : '' }}" class="form-control form-control-sm" placeholder="Cari…" minlength="3" maxlength="100">
                     <button class="btn btn-sm btn-outline-light" aria-label="Cari">Cari</button>
                 </form>
-                <a href="{{ route('contact') }}" class="btn btn-sm btn-accent ms-xxl-2 mt-3 mt-xxl-0 px-3">Hubungi Kami</a>
+                <a href="{{ route('contact') }}" class="btn btn-sm btn-accent ms-xl-2 mt-3 mt-xl-0 px-3">Hubungi Kami</a>
             </div>
         </div>
     </nav>
@@ -107,8 +107,7 @@
                 <h6 class="footer-title">Kontak Kantor</h6>
                 <ul class="list-unstyled small mb-0 footer-contact">
                     <li><b class="fc-k">Alamat</b><span>{{ $bpp->address ?: 'Alamat kantor belum diisi' }}</span></li>
-                    <li><b class="fc-k">Telepon</b><span>{{ $bpp->phone ?: 'Nomor telepon belum diisi' }}</span></li>
-                    <li><b class="fc-k">Email</b><span>{{ $bpp->email ?: 'Email belum diisi' }}</span></li>
+                    @include('partials.kontak-telepon', ['class' => 'fc-k'])
                 </ul>
             </div>
             <div class="col-md-6 col-lg-4">

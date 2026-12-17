@@ -34,9 +34,12 @@ class RegressionTest extends TestCase
         $this->get('/')->assertHeader('Permissions-Policy', 'camera=(), microphone=(), geolocation=(), payment=()');
     }
 
-    public function test_halaman_peta_menampilkan_peta_data_petugas(): void
+    public function test_peta_data_petugas_tidak_lagi_tampil_di_situs_publik(): void
     {
-        $this->get('/peta-wilayah')->assertOk()->assertSee('id="map"', false)->assertSee('js/public-map.js', false);
+        foreach (['/', '/peta-wilayah'] as $url) {
+            $this->get($url)->assertOk()->assertDontSee('id="map"', false)->assertDontSee('public-map.js', false);
+        }
+        $this->get('/peta-wilayah/data')->assertNotFound();
     }
 
     public function test_halaman_tentang_menampilkan_video_tim(): void

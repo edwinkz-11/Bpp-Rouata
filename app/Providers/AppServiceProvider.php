@@ -39,6 +39,17 @@ class AppServiceProvider extends ServiceProvider
         Gate::define('manage-users', fn (User $user) => $user->isAdmin());
         Gate::define('manage-structure', fn (User $user) => $user->isAdmin());
 
+        // Editor hanya mengubah data buatannya sendiri atau data awal yang belum punya pemilik.
+        Gate::define('update-record', function (User $user, $model) {
+            return $user->isAdmin()
+                || $model->created_by === null
+                || (int) $model->created_by === (int) $user->id;
+        });
+
+        Gate::define('update-photo', function (User $user, ActivityPhoto $photo) {
+            return $user->can('delete-photo', $photo) || $photo->created_by === null;
+        });
+
         // Admin boleh menghapus apa saja; Editor hanya data yang ia buat sendiri.
         Gate::define('delete-record', function (User $user, $model) {
             return $user->isAdmin()

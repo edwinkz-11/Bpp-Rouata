@@ -60,11 +60,15 @@ class LocationController extends Controller
 
     public function edit(Location $location): View
     {
+        Gate::authorize('update-record', $location);
+
         return view('admin.locations.form', $this->formData($location));
     }
 
     public function update(LocationRequest $request, Location $location): RedirectResponse
     {
+        Gate::authorize('update-record', $location);
+
         $data = $request->safe()->except('image');
         $data['is_published'] = $request->boolean('is_published');
         $data['image'] = $this->images->replace($request->file('image'), $location->image, 'lokasi');

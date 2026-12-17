@@ -28,7 +28,9 @@
                     <td><x-status-badge :status="$a->status" /></td>
                     <td class="text-end text-nowrap">
                         @if ($a->status === 'published')<a href="{{ route('activities.show', $a->slug) }}" target="_blank" class="btn btn-sm btn-outline-secondary" title="Lihat">Lihat</a>@endif
+                        @can('update-record', $a)
                         <a href="{{ route('admin.activities.edit', $a) }}" class="btn btn-sm btn-outline-green" title="Edit">Ubah</a>
+                        @endcan
                         @can('delete-record', $a)
                         <form method="POST" action="{{ route('admin.activities.destroy', $a) }}" class="d-inline" data-confirm="Hapus kegiatan ini beserta seluruh fotonya?">@csrf @method('DELETE')<button class="btn btn-sm btn-outline-danger" title="Hapus">Hapus</button></form>
                         @endcan

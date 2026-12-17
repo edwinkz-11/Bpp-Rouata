@@ -57,11 +57,15 @@ class ActivityController extends Controller
 
     public function edit(Activity $activity): View
     {
+        Gate::authorize('update-record', $activity);
+
         return view('admin.activities.form', $this->formData($activity->load('photos')));
     }
 
     public function update(ActivityRequest $request, Activity $activity): RedirectResponse
     {
+        Gate::authorize('update-record', $activity);
+
         $data = $request->safe()->except(['cover_image', 'photos', 'remove_photos']);
 
         // Periksa hak hapus foto sebelum ada perubahan apa pun.

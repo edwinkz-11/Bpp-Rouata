@@ -49,6 +49,8 @@ class GalleryController extends Controller
 
     public function update(Request $request, ActivityPhoto $photo): RedirectResponse
     {
+        Gate::authorize('update-photo', $photo);
+
         $data = $request->validate(['caption' => ['nullable', 'string', 'max:255']], [], ['caption' => 'keterangan']);
         $photo->update($data);
 

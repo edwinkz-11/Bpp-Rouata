@@ -14,7 +14,7 @@ Sistem informasi untuk **Balai Penyuluhan Pertanian (BPP) Kecamatan Routa**. Pro
 | Profil Kecamatan | Gambaran umum, sejarah, geografis, lingkungan, masyarakat, potensi pertanian, daftar desa |
 | Kegiatan Pertanian | Dokumentasi kegiatan dengan filter kategori, pencarian, dan foto yang bisa diperbesar |
 | Potensi Pertanian | Daftar komoditas per kategori |
-| Peta Wilayah | Titik lokasi dan jalur akses di atas peta OpenStreetMap (Leaflet) |
+| Peta Wilayah | Lokasi Routa di Google Maps, peta rute satelit, dan perkiraan waktu tempuh |
 | Berita | Berita yang ditulis BPP dan kabar terbaru dari situs Kementerian Pertanian |
 | Tentang BPP | Profil, visi, misi, tugas dan fungsi, struktur organisasi, video tim |
 | Informasi Publik | Dokumen unduhan, PPID, serta formulir kontak dan pengaduan |
@@ -50,7 +50,7 @@ Halaman login admin:
 - Laravel 12 dan PHP 8.2 atau lebih baru
 - Blade, Bootstrap 5.3, JavaScript murni (aset dihosting lokal, tanpa CDN)
 - MySQL 8 atau MariaDB 10.6 (SQLite dipakai untuk tes otomatis)
-- Leaflet dan OpenStreetMap untuk peta
+- Leaflet, citra Esri, dan Google Maps untuk peta rute, serta OpenStreetMap untuk peta di dashboard
 - Docker dan GitHub Actions untuk pengembangan dan pengujian
 
 ## Menjalankan di komputer sendiri
@@ -73,6 +73,8 @@ php artisan storage:link
 php artisan serve
 ```
 
+`--seed` mengisi akun admin, profil kecamatan, desa, komoditas, profil BPP, penyuluh, dan album kegiatan. Untuk situs yang sudah berjalan, isi konten yang masih kosong tanpa menyentuh isian petugas dengan `php artisan db:seed --class=KontenRoutaSeeder`.
+
 Website publik ada di `http://127.0.0.1:8000` dan login admin di `http://127.0.0.1:8000/admin/login`. Jalankan `migrate --seed` sebelum `config:cache`, karena seeder membaca `.env`.
 
 ### Dengan Docker
@@ -88,7 +90,8 @@ Sebelum dipakai, ubah kredensial contoh di `docker-compose.yml`. Pengaturan itu 
 | Kemampuan | Admin | Editor |
 |---|---|---|
 | Kelola profil, kegiatan, berita, galeri, komoditas, peta | Ya | Ya |
-| Hapus data milik orang lain | Ya | Tidak |
+| Ubah dan hapus data milik orang lain | Ya | Tidak |
+| Ubah data awal yang belum punya pemilik | Ya | Ya |
 | Pengaturan website dan manajemen pengguna | Ya | Tidak |
 | Log aktivitas | Ya | Tidak |
 
@@ -109,7 +112,7 @@ Tidak ada pendaftaran publik. Akun baru dibuat oleh Admin lewat menu Manajemen P
 php artisan test
 ```
 
-Suite berisi 112 tes yang mencakup halaman publik, autentikasi, keamanan admin, unggahan gambar, pencarian, SEO, serta struktur tampilan beranda dan dashboard admin. Tes yang sama berjalan otomatis di GitHub Actions.
+Suite berisi 131 tes yang mencakup halaman publik, autentikasi, keamanan admin, unggahan gambar, pencarian, SEO, serta struktur tampilan beranda dan dashboard admin. Tes yang sama berjalan otomatis di GitHub Actions.
 
 ## Struktur folder
 
@@ -136,7 +139,9 @@ Beranda dan halaman Berita menampilkan judul, tanggal, gambar sampul, dan tautan
 - Atur `APP_ENV=production`, `APP_DEBUG=false`, dan aktifkan HTTPS
 - Jalankan `php artisan config:cache route:cache view:cache`
 - Arahkan document root ke folder `public/`
-- Aktifkan cron `php artisan schedule:run` setiap menit untuk cadangan database harian
+- Aktifkan cron `php artisan schedule:run` setiap menit untuk cadangan database harian serta foto dan dokumen mingguan (butuh ekstensi PHP `zip`)
+- Isi `BACKUP_COPY_PATH` dengan folder di disk lain agar cadangan tidak hanya ada di satu server
+- Isi pengaturan `MAIL_*` agar petugas menerima email saat ada pesan masuk
 - Contoh konfigurasi produksi ada di `.env.production.example`
 - Cadangkan database dan folder `storage/app/public/` secara berkala
 
@@ -149,4 +154,4 @@ Beranda dan halaman Berita menampilkan judul, tanggal, gambar sampul, dan tautan
 
 ## Catatan konten
 
-Foto dokumentasi dan data kegiatan diunggah dan dikelola petugas lewat dashboard. Seeder hanya menyediakan data awal untuk percobaan, jadi periksa dan sesuaikan isinya sebelum dipublikasikan. Foto komoditas dari Wikimedia Commons bersifat ilustrasi sementara sampai diganti foto lapangan.
+Foto dokumentasi dan data kegiatan diunggah dan dikelola petugas lewat dashboard. Sumber data wilayah dicatat di `database/seeders/RoutaContentSeeder.php`. Visi, misi, dan profil BPP masih berupa draf yang perlu disetujui instansi sebelum dipublikasikan. Foto komoditas dari Wikimedia Commons bersifat ilustrasi sementara sampai diganti foto lapangan.

@@ -31,7 +31,7 @@ class TrackPageView
     {
         return $request->isMethod('GET')
             && $response->getStatusCode() === 200
-            && ! $request->is('admin', 'admin/*', 'up', 'sitemap.xml', 'robots.txt', 'peta-wilayah/data', 'dokumen/*/unduh')
+            && ! $request->is('admin', 'admin/*', 'up', 'sitemap.xml', 'robots.txt', 'dokumen/*/unduh')
             && ! $request->expectsJson()
             && ! preg_match(self::BOT_PATTERN, (string) $request->userAgent());
     }

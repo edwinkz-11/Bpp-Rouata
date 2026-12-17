@@ -49,11 +49,15 @@ class CommodityController extends Controller
 
     public function edit(Commodity $commodity): View
     {
+        Gate::authorize('update-record', $commodity);
+
         return view('admin.commodities.form', $this->formData($commodity));
     }
 
     public function update(CommodityRequest $request, Commodity $commodity): RedirectResponse
     {
+        Gate::authorize('update-record', $commodity);
+
         $data = $request->safe()->except('image');
         $data['image'] = $this->images->replace($request->file('image'), $commodity->image, 'komoditas');
 
